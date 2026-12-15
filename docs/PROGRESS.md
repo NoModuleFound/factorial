@@ -37,9 +37,8 @@ Branch: `claude/3d-refactor`
 ## Phase D
 - [x] D1 save/load localStorage (autosave 45 s, manual save, continue) - round trip tested in node
 - [x] D2 perf pass: sim 0.23 ms/tick at 500 machines + 2000 items (tools/bench.mjs); 29 draw calls in a typical view; GPU 60 FPS needs manual check
-- [ ] D3 polish + docs
+- [~] D3 polish + docs: chunk buffer leak fixed (D7; tools/scenarios/stream.mjs: 232 geometries after 1 and 2 laps)
 
 ## Known problems
 - Headless Chromium here uses SwiftShader (software GL): ~2 FPS, so frame rate cannot be judged here.
 - Runner curves are drawn as straight belts (items follow a curve).
-- Disposed chunks leak their small per-chunk aFade GPU buffers (shared vertex data cannot be disposed per chunk).

@@ -58,8 +58,7 @@ export class ChunkView {
     this.scene.remove(c.group);
     c.group.traverse((o) => {
       if (o.isMesh && o.geometry) {
-        // Shared foliage vertex data stays alive; only per-chunk attributes and terrain are disposed.
-        if (o.isInstancedMesh) { o.geometry.deleteAttribute('aFade'); o.dispose(); } else o.geometry.dispose();
+        if (o.isInstancedMesh) disposeOwnAttributes(o); else o.geometry.dispose();
       }
     });
     this.chunks.delete(k);
@@ -85,4 +84,18 @@ export class ChunkView {
   }
 
   disposeAll() { for (const [k, c] of this.chunks) this.dispose(k, c); this.unsub(); }
+}
+
+/**
+ * Free a foliage mesh's own GPU data (aFade + instance matrices) but not the vertex data it shares
+ * with every other chunk: three.js frees every attribute still on a geometry when it is disposed,
+ * so the shared ones are detached first.
+ */
+function disposeOwnAttributes(mesh) {
+  const g = mesh.geometry;
+  const own = g.attributes.aFade;
+  g.attributes = own ? { aFade: own } : {};
+  g.index = null;
+  g.dispose();
+  mesh.dispose();
 }

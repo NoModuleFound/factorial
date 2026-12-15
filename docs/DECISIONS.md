@@ -48,7 +48,7 @@ No addons needed so far.
   recipe chosen in the machine panel.
 - Hand crafting takes ingredients at queue time; no automatic crafting of intermediates (simpler, clearer).
 - Machines draw power only while working (`wants`), so an idle factory shows zero demand.
-- Start kit includes a fuelled Peat Engine, drills, kilns, runners, arms, posts, a brazier and a Field Station
+- Start kit includes a Peat Engine plus peat to fuel it by hand, drills, kilns, runners, arms, posts, a brazier and a Field Station
   so the first automation loop is reachable within minutes.
 
 ## D6. Reference image quality
@@ -63,3 +63,9 @@ only, never copied). What they show and how it is used:
 - Palette: warm autumn (orange/yellow broadleaf, olive pines, golden grass), snow biome (white ground,
   snow-laden pines, blue shadows), light fog, warm fire light at night. -> theme.json palette and Sky.
 - Our art stays procedural low-poly (leaf cards, cones, boxes); no textures, models or layouts are copied.
+
+## D7 Freeing per-chunk foliage buffers
+Foliage geometries share vertex/index attributes across chunks and own only `aFade`. three.js frees
+every attribute on a geometry when it is disposed, so on chunk unload the shared attributes are
+detached from the chunk geometry before `dispose()`. Reason: fixes the small GPU leak without copying
+vertex data per chunk.
