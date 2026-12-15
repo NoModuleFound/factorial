@@ -1,0 +1,351 @@
+---
+title: Aquilo
+url: https://wiki.factorio.com/Aquilo
+categories: English page, Planets, Space
+---
+
+Space Age  Space Age expansion exclusive feature.
+
+Aquilo
+Aquilo is a desolate, freezing ocean planet. Its surface consists solely of a vast ocean of liquid ammonia, with the occasional floating iceberg.
+
+Progression wise, Aquilo is meant to be visited after establishing factories on all the previous planets. Planet discovery Aquilo (research) requires rocket turrets, Advanced asteroid processing (research), and heating towers from Gleba, Asteroid reprocessing (research) from Vulcanus, and Electromagnetic science pack (research) from Fulgora.
+
+Planet discovery Aquilo (research) is required to travel to the planet.
+
+## Achievements
+
+Achievements | Visit Aquilo Travel to planet Aquilo.
+
+## Exclusive items
+
+Lithium brine, ammoniacal solution, and fluorine can only be obtained on Aquilo.
+
+The following items have recipes with an explicit restriction that they can only be crafted on Aquilo:
+
+- Cryogenic plant
+
+Cryogenic plant
+
+- Fusion generator
+
+Fusion generator
+
+- Fusion reactor
+
+Fusion reactor
+
+- Cryogenic science pack
+
+Cryogenic science pack
+
+- Quantum processor
+
+Quantum processor (can also be crafted on space platforms)
+
+The following fluids are extracted from or produced on Aquilo and cannot be barrelled for transport elsewhere, making them exclusive to Aquilo:
+
+- Ammoniacal solution
+
+Ammoniacal solution
+
+- Fluorine
+
+Fluorine
+
+- Lithium brine
+
+Lithium brine
+
+- Ammonia
+
+Ammonia
+
+Because the above fluids cannot be taken off of Aquilo, any recipe that directly consumes them is de-facto exclusive to Aquilo:
+
+- Fluoroketone (hot)
+
+Fluoroketone (hot)
+
+- Lithium
+
+Lithium
+
+- Fusion power cell
+
+Fusion power cell
+
+- Solid fuel from ammonia
+
+Solid fuel from ammonia
+
+- Ammonia rocket fuel
+
+Ammonia rocket fuel
+
+The following can be crafted elsewhere, but are unlocked on Aquilo:
+
+- Fluoroketone (cold)
+
+Fluoroketone (cold)
+
+- Lithium plate
+
+Lithium plate
+
+- Foundation
+
+Foundation
+
+- Railgun turret
+
+Railgun turret
+
+- Railgun
+
+Railgun
+
+- Railgun ammo
+
+Railgun ammo
+
+- Captive biter spawner
+
+Captive biter spawner
+
+- Portable fusion reactor
+
+Portable fusion reactor
+
+- Promethium science pack
+
+Promethium science pack
+
+## Surface
+
+### Properties
+
+[table] Aquilo Surface Properties
+Property | Value
+Pollutant Type | None
+Day Night Cycle | 20 minutes
+Magnetic Field | 10
+Solar Power | 1%
+Pressure | 300
+Gravity | 15
+Robot energy usage | 500%
+
+### Natural resources
+
+In terms of directly exploitable natural resources, Aquilo has:
+
+- Ammoniacal solution Space Age (via offshore pump on the edge of the ammoniacal seas)
+
+- Lithium brine Space Age (via pumpjack)
+
+- Fluorine Space Age (via pumpjack)
+
+- Crude oil (via pumpjack)
+
+Limited amounts of lithium, ice, and ice platform can be gathered from lithium ice formations, but are otherwise crafted.
+
+## Access to basic resources
+
+- Water can be obtained via ammoniacal solution separation and ice melting
+
+- Stone is not available and must be shipped in from other planets
+
+- Iron ore is not available and must be shipped in from other planets
+
+- Copper ore is not available and must be shipped in from other planets
+
+- Coal is not available and must be shipped in from other planets
+
+- Crude oil can be obtained using pumpjacks as normal
+
+## Mechanics
+
+The starting area on Aquilo is a relatively small patch of snow and ice terrain. Beyond this small platform are the vast ammoniacal seas, which have small dots of icey terrain in them, usually around crude oil, fluorine Space Age , or lithium brine Space Age  resource geysers. Aquilo has nothing to drill with any kind of miner. All natural resources, save the lithium ice formations, are gathered either by an offshore pump or pumpjack. Bases on Aquilo will be reliant on regularly shipping in resources from other planets.
+
+As the ratio of gravity to atmospheric pressure is 5 times higher than other planets, any airborne construction robots and logistic robots consume proportionally 5 times more power than normal.
+
+### Ice terrain
+
+On Aquilo, most terrain must be constructed, but landfill and foundation Space Age  are no help. Instead, ice platforms Space Age  have to be used. These platforms are created by first using ammoniacal solution separation Space Age  to make ice Space Age  and ammonia Space Age , then re-combining those into a platform that can be placed on the ocean like landfill.
+
+Snowy terrain can be built on directly, but on any kind of ice terrain or ice platform, most buildings will require an insulating floor of concrete tiles or derivatives before they can be placed. Stone bricks cannot be used to pave ice.
+
+### Freezing
+
+Aquilo is brutally cold. Most buildings will freeze and stop working unless heated by a heat pipe or heat generator. Heat can be generated by the nuclear reactor or heating tower Space Age .
+
+Once a building is adjacent to a heat source above 30°C, it will consume heat energy to maintain its state, reducing the energy (and temperature) in the heat source. Different entities consume different amounts of heat to prevent freezing.
+
+#### Notes
+
+- Underground belts and pipes to ground are substantially larger heat drains than their above-ground versions
+
+- Heat pipes do not lose heat to the environment; they only lose heat to entities that need to be kept warm.
+
+- All burner entities and heat-producing machines are immune to freezing.
+
+For details on heat throughput, see the heat pipe page.
+
+A building is adjacent to a heat source when it is one tile away from the heat source either orthogonally or diagonally. All of the pipes would be heated in the below example:
+
+Ice platform Pipe Pipe Pipe Ice platform / Pipe Pipe Heat pipe Pipe Pipe / Pipe Heating tower Pipe / Pipe Pipe Pipe Pipe Pipe / | Heat demo
+
+[table] Entity heat consumption
+Building | Kilowatts
+Transport belt Fast transport belt Express transport belt Turbo transport belt | 10
+Underground belt | 50
+Fast underground belt | 100
+Express underground belt | 150
+Turbo underground belt | 200
+Splitter Fast splitter Express splitter Turbo splitter | 40
+Pipe | 1
+Pipe to ground | 150
+Pump | 30
+Storage tank | 100
+Power switch | 20
+Programmable speaker | 30
+Inserter Fast inserter | 30
+Long-handed inserter Bulk inserter Stack inserter | 50
+Steam engine Steam turbine | 50
+Pumpjack | 50
+Gun turret Laser turret Rocket turret Railgun turret | 50
+Arithmetic combinator Decider combinator | 50
+Selector combinator | 100
+Assembling machine 1 Assembling machine 2 Assembling machine 3 Electric furnace Chemical plant Lab | 100
+Cryogenic plant Recycler Biochamber Electromagnetic plant Centrifuge | 100
+Oil refinery Artillery turret | 200
+Foundry Radar Roboport Rocket silo | 300
+Beacon | 400
+
+The following entities are immune to freezing. Many may be placed directly on ice tiles, they are listed below.
+
+Tile | Entities | Category
+Ice platform | Offshore pump | Offshore pumps
+Ice platform | Wooden chest Iron chest Steel chest Active provider chest Passive provider chest Storage chest Buffer chest Requester chest | Chests
+Ice platform | Small electric pole Medium electric pole Big electric pole Substation | Electric poles
+Ice platform | Solar panel Accumulator Lamp Constant combinator | Basic electric devices
+Ice platform | Tesla turret | Tesla turrets
+Ice platform | Construction robot Logistic robot Defender capsule Distractor capsule Destroyer capsule | Bots
+Ice platform | Car Tank Spidertron | Vehicles
+Ice platform | Locomotive Cargo wagon Fluid wagon Artillery wagon | Trains
+Ice platform | Straight rail Rail ramp Train stop Rail signal Rail chain signal | Rail pieces
+Any | Rail support | Rail pieces
+Concrete | Cargo landing pad Cargo bay | Space cargo
+Concrete | Display panel | Player notification devices
+Concrete | Burner inserter Boiler Stone furnace Steel furnace | Burner entities
+Concrete | Nuclear reactor Heat exchanger Heating tower Heat pipe | Heat generators and heat pipes
+Concrete | Fusion reactor Fusion generator | Fusion power
+Concrete | Flamethrower turret | Flamethrower turrets
+Concrete | Wall Gate | Walls and gates
+
+### Solar energy
+
+Aquilo is far from its sun, and so solar panels on its surface only output at 1% of their rate on Nauvis: 0.6 kW peak production. This makes panels practical for little more than powering the first machines to produce the water needed for real power generation.
+
+The minimum machines needed to produce water is either a single chemical plant to melt ice (which can initially be dropped from a space platform), or a single assembling machine 2 to empty barrels of water also dropped from the platform. Assembling machine 2s require less power than chemical plants, and the unbarreling recipe is faster than ice melting. So on the whole, the assembler version will be faster.
+
+Note that it is not necessary to fully power these machines. As long as the available power is greater than their drain, they will be able to function, albeit at reduced speed. Efficiency modules can speed this process up. With 3 efficiency modules, an assembling machine 2 only needs 35 kW to run at full speed (59 solar panels). To reach just 1/8th of max speed requires only 8.75 kW, which only needs 15 (base quality) solar panels.
+
+Once even a little water is available, heat exchangers heated by either heating towers or nuclear reactors can feed steam turbines for power. This power can be used to process ammoniacal solution separation to generate ice, which can be melted into water for continuous power generation.
+
+## Space routes
+
+Aquilo is connected to 2 other planets, Gleba Space Age  and Fulgora Space Age , along with the Solar system edge Space Age
+
+[table] Planet Distance
+Planet | Distance (km)
+Gleba Space Age | 30,000
+Fulgora Space Age | 30,000
+Solar system edge Space Age | 100,000
+
+Asteroid rate graphs:
+
+Asteroid chart Gleba Aquilo / Space route from Gleba to Aquilo | Asteroid chart Fulgora Aquilo / Space route from Fulgora to Aquilo | Asteroid chart Aquilo solar system edge / Space route from Aquilo to Solar system edge
+
+Graph legend:
+
+Asteroid type | Chunk | Medium | Big
+Metallic asteroid chunk Metallic | ● Blue | ● Red | ● Cyan
+Carbonic asteroid chunk Carbonic | ● Orange | ● Yellow | ● Brown
+Oxide asteroid chunk Oxide | ● Green | ● Magenta | ● Purple
+
+## Orbit
+
+### Properties
+
+Property | Value
+Solar Power | 60%
+
+[table] Asteroid Spawning Types
+Asteroid Type | Spawn Ratio
+Metallic asteroid chunk | 1
+Carbonic asteroid chunk | 2
+Oxide asteroid chunk | 20
+Promethium asteroid chunk | 0
+
+[table] Asteroid Spawning Sizes
+Asteroid Size | Spawn %
+Chunk | 0.10
+Medium | 0
+Big | 0.25
+Huge | 0
+
+Note:
+
+- Chunks spawn at Nauvis at 1.25%
+
+- Huge Asteroids only spawn past Aquilo Space Age
+
+## Gallery
+
+- Example landscape of Aquilo.
+
+Example landscape of Aquilo.
+
+- Aquilo seen on the expansion's title screen.
+
+Aquilo seen on the expansion's title screen.
+
+## Trivia
+
+- In mythology, Aquilo is the Roman god of the north wind, storms, and winter.
+
+- During development, Aquilo was planned to be home to floating, jellyfish-like enemies, concept art for which were shown in Friday Facts #367. However, they were not implemented due to them making progression "much slower". [1]
+
+- Aquilo's design with ice and liquid ammonia oceans is based on real-world ice planets.
+
+## History
+
+- 2.0.7:
+
+- Introduced in Space Age Space Age expansion.
+
+## See also
+
+- Fulgora Space Age
+
+- Gleba Space Age
+
+- Nauvis
+
+- Vulcanus Space Age
+
+- Space platform Space Age
+
+## Images
+- images/Aquilo.png — Aquilo
+- images/Heating tower.png — Heating tower
+- images/gif_sheets/Heat demo.jpg — Heat demo [animation: contact sheet of frames]
+- images/Asteroid chart Gleba Aquilo.png — Asteroid chart Gleba Aquilo
+- images/Asteroid chart Fulgora Aquilo.png — Asteroid chart Fulgora Aquilo
+- images/Asteroid chart Aquilo solar system edge.png — Asteroid chart Aquilo solar system edge
+- images/Metallic asteroid chunk.png — Metallic asteroid chunk
+- images/Carbonic asteroid chunk.png — Carbonic asteroid chunk
+- images/Oxide asteroid chunk.png — Oxide asteroid chunk
+- images/Aquilo landscape.png — Example landscape of Aquilo.
+- images/Aquilo landscape titlescreen.jpg — Aquilo seen on the expansion's title screen.

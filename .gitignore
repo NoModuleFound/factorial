@@ -1,7 +1,6 @@
 /*
 !/.gitignore
-!/refs/
-!/factorio_kb/
-!/docs/
+!/ref/
+!/factorio_kb_slim/
 !/factorial.html
 **/.DS_Store
