@@ -18,7 +18,7 @@ const errors = [];
 page.on('console', (m) => { if (m.type() === 'error' || (m.type() === 'warning' && !m.text().includes('GPU stall'))) errors.push(m.type() + ': ' + m.text()); });
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 try {
-  await page.goto(`http://localhost:${port}/index.html`);
+  await page.goto(`http://localhost:${port}/index.html?seed=${process.env.SEED || 1}`);
   await page.waitForSelector('#menu:not(.hidden)', { timeout: 20000 });
   await page.screenshot({ path: `${out}/0-menu.png` });
   await page.click('[data-a="new"]');

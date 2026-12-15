@@ -36,9 +36,9 @@ export function runnerTexture(accent) {
   const [c, g] = canvas(64, 64);
   g.fillStyle = '#2b2622'; g.fillRect(0, 0, 64, 64);
   g.fillStyle = accent;
-  for (let k = 0; k < 2; k++) {
-    const y = k * 32 + 8;
-    g.beginPath(); g.moveTo(14, y + 14); g.lineTo(32, y); g.lineTo(50, y + 14); g.lineTo(50, y + 20); g.lineTo(32, y + 6); g.lineTo(14, y + 20);
+  for (let k = 0; k < 2; k++) {        // chevrons point to +u (the direction of travel)
+    const x = k * 32 + 8;
+    g.beginPath(); g.moveTo(x, 14); g.lineTo(x + 14, 32); g.lineTo(x, 50); g.lineTo(x + 6, 50); g.lineTo(x + 20, 32); g.lineTo(x + 6, 14);
     g.fill();
   }
   const t = new THREE.CanvasTexture(c);

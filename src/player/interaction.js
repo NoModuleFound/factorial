@@ -5,7 +5,7 @@ import { footprint } from '../sim/grid.js';
 export class Interaction {
   constructor({ game, view, input, events }) {
     this.game = game; this.view = view; this.input = input; this.events = events;
-    this.slot = 0;            // selected hotbar slot, -1 = empty hand
+    this.slot = -1;           // selected hotbar slot, -1 = empty hand
     this.dir = 0;
     this.hover = null;        // { tx, ty, x, z }
     this.prompt = '';

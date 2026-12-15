@@ -30,6 +30,7 @@ async function boot() {
   const panels = new PanelHost();
   new Tooltip();
   new TouchControls(input, canvas);
+  const urlSeed = new URLSearchParams(location.search).has('seed') ? +new URLSearchParams(location.search).get('seed') : null;
   let session = null;
   let mode = 'menu';
 
@@ -42,7 +43,7 @@ async function boot() {
   const menu = new Menu({
     settings,
     onAction(a) {
-      if (a === 'new') { const g = new Game({ data, seed: (Math.random() * 1e9) | 0, events }); g.newGame(); begin(g); saves.save(g, true); }
+      if (a === 'new') { const g = new Game({ data, seed: urlSeed ?? ((Math.random() * 1e9) | 0), events }); g.newGame(); begin(g); saves.save(g, true); }
       else if (a === 'continue') { const g = saves.load(); if (g) begin(g); }
       else if (a === 'resume') { mode = 'playing'; menu.hide(); }
       else if (a === 'save' && session) saves.save(session.game);

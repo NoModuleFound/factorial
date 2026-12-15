@@ -24,11 +24,13 @@ export default async function (page, out) {
     if (eng) { eng.fuelCount = 10; eng.fuelItem = 'peat'; }
     put('post', x + 6, y + 1, 0);
     put('post', x + 2, y + 2, 0);
-    p.x = x + 5; p.y = y + 4;
+    p.x = x + 5; p.y = y + 6.5;
     return { spot, placed };
   });
   console.log('scenario', JSON.stringify(report));
-  await page.waitForTimeout(15000);
+  // Fast-forward 40 s of simulation (headless GL is too slow to wait in real time).
+  await page.evaluate(() => { const g = window.__crw.game; for (let i = 0; i < 40 * 60; i++) g.tick(1 / 60); });
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: `${out}/2-factory.png` });
   const state = await page.evaluate(() => {
     const { game, session } = window.__crw;
@@ -37,7 +39,9 @@ export default async function (page, out) {
     const kiln = [...w.entities.values()].find((e) => e.kind === 'kiln');
     return { mined: w.stats.mined, items: session.view.items.count, crate: crate && crate.inv.toJSON().filter(Boolean),
       kiln: kiln && { recipe: kiln.recipe, input: kiln.input, output: kiln.output, pf: kiln.powerFactor },
-      power: game.power.summary().satisfaction, fps: session.fps.v };
+      power: game.power.summary().satisfaction, fps: session.fps.v,
+      arms: w.arms.map((a) => ({ x: a.x, y: a.y, dir: a.dir, hand: a.hand, phase: +a.phase.toFixed(2), pf: a.powerFactor, net: !!a.net, moved: a.moved || 0 })),
+      crateAt: crate && [crate.x, crate.y], kilnAt: kiln && [kiln.x, kiln.y, kiln.w] };
   });
   console.log('state', JSON.stringify(state));
   // Facility cutaway: place a station and walk inside.
