@@ -34,3 +34,19 @@ css/, src/, vendor/, tools/, tests/, docs/, CLAUDE.md, package.json) were added 
 ## D3. Theme
 Kept from the prototype: **Cold Ridge**. Product name for the factory game: **Cold Ridge Works**.
 See docs/DESIGN.md. No alternative themes proposed because the prototype already defines one (brief rule).
+
+## D4. three.js version
+`three@0.170.0` installed with npm in a scratch directory; `build/three.module.js` (self-contained in
+r170) and `LICENSE` copied to `vendor/three/`. Loaded through an importmap (`"three": "./vendor/three/three.module.js"`).
+No addons needed so far.
+
+## D5. Simulation simplifications
+- Runners are single-lane, 4 items per tile (DESIGN). Curves are detected from the feeding belt
+  (`inDir`); side-loads enter mid-tile. Belts update downstream-first so compressed lines do not lose a
+  tick at each tile boundary (tested: 8.0 items/s).
+- Kilns are electric and auto-pick their recipe from the first ore inserted (furnace-like); benches need a
+  recipe chosen in the machine panel.
+- Hand crafting takes ingredients at queue time; no automatic crafting of intermediates (simpler, clearer).
+- Machines draw power only while working (`wants`), so an idle factory shows zero demand.
+- Start kit includes a fuelled Peat Engine, drills, kilns, runners, arms, posts, a brazier and a Field Station
+  so the first automation loop is reachable within minutes.
