@@ -1,12 +1,12 @@
 # Progress
 
-Current step: **A1 map legacy prototype**
+Current step: **A3 skeleton**
 Branch: `claude/3d-refactor`
 
 ## Phase A: split / modular foundation
 - [x] A0 branch, .gitignore allow-list, CLAUDE.md, DECISIONS.md (D1: prototype is a minified survival game)
-- [ ] A1 map factorial.html -> docs/ARCHITECTURE.md
-- [ ] A2 docs/PARITY.md (Carry / Adapt / Dropped)
+- [x] A1 map factorial.html -> docs/ARCHITECTURE.md
+- [x] A2 docs/PARITY.md (Carry / Adapt / Dropped)
 - [ ] A3 skeleton: index.html, css/ (moved verbatim), src/ tree, wiki index tool, docs/DESIGN.md
 - [ ] A4a data tables -> src/data/*.json (from KB infoboxes, renamed and rebalanced)
 - [ ] A4b simulation -> src/sim/ + node tests (belt throughput, power ratio, crafting time)
