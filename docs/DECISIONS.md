@@ -50,3 +50,16 @@ No addons needed so far.
 - Machines draw power only while working (`wants`), so an idle factory shows zero demand.
 - Start kit includes a fuelled Peat Engine, drills, kilns, runners, arms, posts, a brazier and a Field Station
   so the first automation loop is reachable within minutes.
+
+## D6. Reference image quality
+The images in `ref/` were compressed to keep the repo small and have lost quality. The owner supplied
+the high-quality originals (12 screenshots) in the session chat; they are not committed (style reference
+only, never copied). What they show and how it is used:
+- Camera: high angle, ~55-65 deg pitch, fixed yaw, small character centred. -> `CONFIG.camera.pitchDeg = 58`.
+- Foliage dither: canopies between camera and player show a fine static stipple (screen-door) with a soft
+  edge; the canopy stays readable around the hole. -> Mode A, Bayer 8x8, maxFade 0.85.
+- Cutaway: an enterable hut shows floor, far walls and props; roof and near walls are gone while inside.
+  -> Mode B tags roof / wallNear / always.
+- Palette: warm autumn (orange/yellow broadleaf, olive pines, golden grass), snow biome (white ground,
+  snow-laden pines, blue shadows), light fog, warm fire light at night. -> theme.json palette and Sky.
+- Our art stays procedural low-poly (leaf cards, cones, boxes); no textures, models or layouts are copied.

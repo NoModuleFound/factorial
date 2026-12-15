@@ -82,8 +82,8 @@ export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt
       m.compose(v.set(x, y, z), q, s);
       mesh.setMatrixAt(i, m);
       const rec = { x, y, z, top: y + (CANOPY_Y + 1.2) * sc, r: CANOPY_R * sc, canopyY: y + CANOPY_Y * sc,
-        kind, mesh, i, tx: e.tx, ty: e.ty, fade: 0, trunkIndex: -1 };
-      if (kind === 'broadleaf') { trunks.setMatrixAt(i, m); rec.trunkIndex = i; }
+        kind, mesh, i, tx: e.tx, ty: e.ty, fade: 0, trunkIndex: -1, trunkMesh: null };
+      if (kind === 'broadleaf') { trunks.setMatrixAt(i, m); rec.trunkIndex = i; rec.trunkMesh = trunks; }
       trees.push(rec);
       byTile.set(e.tx + ',' + e.ty, rec);
     });
