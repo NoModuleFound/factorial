@@ -1,0 +1,30 @@
+/* Cold Ridge Works additions on top of legacy.css (hotbar, panels, minimap, tooltip, debug). */
+#b-power{--c:#d6b13a}#b-warmth{--c:#3f8fd4}#b-research{--c:#c4453a}#b-beacon{--c:#f2c14e}
+#hotbar{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto}
+.slot{position:relative;width:52px;height:52px;background:#000a;border:1px solid #fff3;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;text-align:center;line-height:1.1}
+.slot.sel{border-color:#ffd37a;box-shadow:0 0 0 1px #ffd37a}
+.slot .sw{position:absolute;left:5px;top:5px;width:12px;height:12px;border-radius:3px}
+.slot .n{position:absolute;right:4px;bottom:2px;font-weight:700;font-size:11px;text-shadow:0 1px 2px #000}
+.slot .k{position:absolute;left:4px;bottom:2px;opacity:.5;font-size:9px}
+#minimap{position:absolute;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 58px);border:1px solid #fff4;border-radius:8px;overflow:hidden;background:#000a}
+#minimap canvas{display:block;width:160px;height:160px;image-rendering:pixelated}
+#panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:80vh;overflow:auto;background:#101820f2;border:1px solid #ffffff2a;border-radius:12px;padding:14px 16px;pointer-events:auto}
+#panel h2{margin:0 0 8px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#ffd37a}
+#panel h3{margin:10px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+#panel .x{position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+.grid-slots{display:grid;grid-template-columns:repeat(auto-fill,52px);gap:5px}
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.btn{background:#243642;color:#fff;border:1px solid #6a8aa0;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer;text-align:left}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.on{background:#d9983a;border-color:#ffd37a;color:#1a1208}
+.meter{height:8px;background:#0008;border-radius:4px;overflow:hidden;margin:4px 0}
+.meter i{display:block;height:100%;background:#d9983a}
+.tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.tech .btn small{display:block;opacity:.7}
+#tooltip{position:absolute;pointer-events:none;background:#000d;border:1px solid #fff3;border-radius:6px;padding:5px 8px;font-size:12px;max-width:260px;z-index:5}
+#debug{position:absolute;left:10px;top:110px;background:#000c;border:1px solid #fff3;border-radius:8px;padding:8px 10px;font-size:12px;pointer-events:auto;width:250px}
+#debug label{display:flex;justify-content:space-between;gap:6px;margin:3px 0}
+#debug input{width:120px}
+#status{white-space:pre}
+#tbtns{grid-template-columns:repeat(3,60px)}
+@media (pointer:coarse){#minimap canvas{width:110px;height:110px}.slot{width:44px;height:44px}#hotbar{bottom:auto;top:max(66px,env(safe-area-inset-top))}}

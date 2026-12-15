@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d1217">
+<title>Cold Ridge</title>
+<link rel="stylesheet" href="css/legacy.css">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div class="bars"><div class="bar" id="b-power"><i></i><span>Power</span><b>0</b></div><div class="bar" id="b-warmth"><i></i><span>Temp</span><b>0</b></div></div>
+      <div id="compass"></div>
+      <div class="bars"><div class="bar" id="b-research"><i></i><span>Research</span><b>-</b></div><div class="bar" id="b-beacon"><i></i><span>Beacon</span><b>0%</b></div></div>
+    </div>
+    <div id="clock"></div>
+    <div id="status"></div>
+    <div id="prompt"></div>
+    <div id="toasts"></div>
+    <div id="hotbar"></div>
+    <div id="minimap"><canvas id="minimap-c" width="160" height="160"></canvas></div>
+    <div id="panel" class="hidden"></div>
+    <div id="tooltip" class="hidden"></div>
+    <div id="debug" class="hidden"></div>
+    <div id="frost"></div>
+    <div id="fade"></div>
+  </div>
+  <div id="touch" class="hidden">
+    <div id="stick"><div id="knob"></div></div>
+    <div id="tbtns">
+      <button id="tAct" class="big" data-act="use">USE</button>
+      <button data-act="interact">E</button><button data-act="remove">DEL</button><button data-act="rotate">ROT</button>
+      <button data-act="inventory">INV</button><button data-act="research">RES</button><button data-act="clear">HAND</button>
+    </div>
+    <button id="tMenu" data-act="menu">&#9776;</button>
+  </div>
+  <div id="rotate" class="hidden">Rotate your phone to landscape</div>
+  <div id="loading"><div><h1>COLD RIDGE</h1><p id="loadmsg">Loading...</p></div></div>
+  <div id="menu" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
