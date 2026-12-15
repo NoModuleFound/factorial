@@ -75,4 +75,13 @@ export default async function (page, out) {
   await page.keyboard.press('KeyO');
   await page.waitForTimeout(500);
   await page.screenshot({ path: `${out}/6-canopy-off.png` });
+  await resizeCheck(page, out);
+}
+
+// Resize check: the dither hole must stay circular after a window resize.
+export async function resizeCheck(page, out) {
+  await page.keyboard.press('KeyO');
+  await page.setViewportSize({ width: 800, height: 1000 });
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${out}/15-canopy-resized.png` });
 }

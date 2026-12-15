@@ -6,7 +6,7 @@ export class Sky {
     const p = theme.palette;
     this.scene = scene;
     this.dayFog = new THREE.Color(p.fog); this.snowFog = new THREE.Color(p.fogSnow);
-    this.nightFog = new THREE.Color('#1a2230');
+    this.nightFog = new THREE.Color('#3a4a66');
     scene.background = new THREE.Color(p.sky);
     scene.fog = new THREE.Fog(this.dayFog.clone(), 45, 150);
     this.hemi = new THREE.HemisphereLight('#ffe9c4', '#5a4a3a', 1.1);
@@ -21,6 +21,9 @@ export class Sky {
     this.sun.shadow.normalBias = 0.04;
     scene.add(this.sun, this.sun.target);
     this.col = new THREE.Color();
+    this.hemiDay = new THREE.Color('#ffe9c4'); this.hemiNight = new THREE.Color('#7d93bd');
+    this.groundDay = new THREE.Color('#5a4a3a'); this.groundNight = new THREE.Color('#2a3448');
+    this.sunDay = new THREE.Color('#ffd9a0'); this.sunNight = new THREE.Color('#9fb6e0');
   }
 
   /** @param climate sim Climate @param focus Vector3 the camera looks at @param snowiness 0..1 */
@@ -30,9 +33,12 @@ export class Sky {
     const elev = Math.max(0.25, Math.sin(ang));
     this.sun.position.set(focus.x + Math.cos(ang) * 50, focus.y + elev * 70, focus.z - 30);
     this.sun.target.position.copy(focus);
-    this.sun.intensity = 0.25 + 2.1 * day;
-    this.hemi.intensity = 0.35 + 0.85 * day;
-    this.sun.color.setHSL(0.09, 0.7, 0.55 + 0.25 * day);
+    const k = Math.min(1, day * 1.5);
+    this.sun.intensity = 0.45 + 1.9 * day;
+    this.hemi.intensity = 0.55 + 0.65 * day;
+    this.sun.color.copy(this.sunNight).lerp(this.sunDay, k);
+    this.hemi.color.copy(this.hemiNight).lerp(this.hemiDay, k);
+    this.hemi.groundColor.copy(this.groundNight).lerp(this.groundDay, k);
     this.col.copy(this.dayFog).lerp(this.snowFog, snowiness).lerp(this.nightFog, 1 - Math.min(1, day * 1.6));
     this.scene.fog.color.copy(this.col);
     this.scene.background.copy(this.col);

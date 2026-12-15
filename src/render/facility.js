@@ -40,11 +40,10 @@ export class FacilityView {
       const near = horizontal && Math.abs(mz - z1) < 0.01;
       mk(geo, near ? 'wallNear' : 'always');
     }
-    const roof = merge([
-      part(box(e.w + 0.6, 0.18, e.h / 2 + 0.5), '#6d4a3a', { x: cx, y: WALL_H + 0.65, z: cz - e.h / 4 - 0.05, rx: 0.42 }),
-      part(box(e.w + 0.6, 0.18, e.h / 2 + 0.5), '#6d4a3a', { x: cx, y: WALL_H + 0.65, z: cz + e.h / 4 + 0.05, rx: -0.42 }),
-      part(box(e.w, 1.2, 0.15), '#d8cdb5', { x: cx, y: WALL_H + 0.4, z: cz, sz: 1 }),
-    ]);
+    const shape = new THREE.Shape([new THREE.Vector2(-e.h / 2 - 0.35, 0), new THREE.Vector2(e.h / 2 + 0.35, 0), new THREE.Vector2(0, 1.5)]);
+    const prism = new THREE.ExtrudeGeometry(shape, { depth: e.w + 0.5, bevelEnabled: false });
+    prism.translate(0, 0, -(e.w + 0.5) / 2);
+    const roof = merge([part(prism, '#6d4a3a', { x: cx, y: WALL_H, z: cz, ry: Math.PI / 2 })]);
     mk(roof, 'roof');
     mk(merge([   // interior props: journal desk, survey instrument, shelves
       part(box(1.6, 0.8, 0.8), '#8a6236', { x: cx - 0.8, y: 0.4, z: z0 + 1.0 }),
