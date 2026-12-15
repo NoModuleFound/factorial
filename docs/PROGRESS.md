@@ -1,6 +1,6 @@
 # Progress
 
-Current step: **B7 verify factory line end-to-end in browser, then Phase C polish**
+Current step: **D3 polish + docs (manual checks listed in PARITY.md)**
 Branch: `claude/3d-refactor`
 
 ## Phase A: split / modular foundation
@@ -15,7 +15,7 @@ Branch: `claude/3d-refactor`
 - [x] A4e UI panels -> src/ui/
 - [x] A4f save/load, loop, config -> src/core/
 - [x] A4g src/main.js wiring only (orchestration in src/core/session.js)
-- [ ] A6 tick PARITY.md
+- [x] A6 tick PARITY.md (evidence or "needs manual check" per row)
 
 ## Phase B: 3D world
 - [x] B1 vendor three.js 0.170.0, importmap
@@ -32,11 +32,11 @@ Branch: `claude/3d-refactor`
 - [x] C3 power network satisfaction visible (HUD bar, lamps, slower animations)
 - [x] C4 research tree (10 nodes) + panel
 - [x] C5 UI: hotbar, inventory, crafting, machine panel, minimap, tooltips
-- [ ] C6 browser checks of panels and real input (needs scripted clicks)
+- [x] C6 browser checks: tools/scenarios/ui.mjs (walk, place, remove, inventory, craft, research, pause, save)
 
 ## Phase D
 - [x] D1 save/load localStorage (autosave 45 s, manual save, continue) - round trip tested in node
-- [ ] D2 perf pass (300 machines / 2000 items): sim/JS budget measured headless; GPU FPS needs manual check
+- [x] D2 perf pass: sim 0.23 ms/tick at 500 machines + 2000 items (tools/bench.mjs); 29 draw calls in a typical view; GPU 60 FPS needs manual check
 - [ ] D3 polish + docs
 
 ## Known problems

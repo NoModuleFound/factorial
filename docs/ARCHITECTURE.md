@@ -56,8 +56,49 @@ the new code is not a split of this file (see DECISIONS D1).
 
 ## 2. New module map
 
-(Filled in as modules land; see section 3 for data flow.)
+```
+index.html            markup only + importmap (three -> vendor/three/three.module.js)
+css/legacy.css        HUD/menu/touch styles moved verbatim from factorial.html
+css/game.css          hotbar, panels, minimap, tooltip, debug panel
+src/main.js           bootstrap: data, services, menu <-> Session switching, the Loop
+src/core/             config.js (frozen constants), events.js (EventBus), loop.js (fixed 60 Hz tick + rAF frame),
+                      input.js (keys/mouse/wheel/gamepad -> actions), storage.js (localStorage, Settings),
+                      save.js (SaveManager), data.js (fetch src/data/*.json), rng.js (seeded noise),
+                      audio.js (procedural WebAudio), session.js (per-game wiring of sim + view + player + UI)
+src/sim/              PURE: game.js (composition + tick order + save JSON), world.js (entities, grid, deposits,
+                      trees, placement), worldgen.js, grid.js, entities.js, belts.js, ports.js (item exchange),
+                      machines.js, arms.js, power.js, climate.js (time, frost M1, wind M2), research.js,
+                      inventory.js, player.js (inventory, hand crafting, hand mining)
+src/render/           view.js (composes all render modules), renderer.js, camera.js (high-angle rig, picking),
+                      sky.js, terrain.js, chunks.js (streams chunks), foliage.js (instanced trees + aFade),
+                      models.js, geom.js, textures.js, materials.js, instances.js (growable InstancedMesh pool),
+                      buildings.js (instanced buildings, animation, status lamps), beltItems.js (one InstancedMesh
+                      for all items), facility.js (enterable Field Station parts), ghost.js, wires.js, snow.js,
+                      OcclusionDither.js + ditherShader.js
+src/player/           controller.js (movement), collision.js (buildings, facility walls, trunks, water),
+                      interaction.js (build / mine / remove / open), model.js, joystick.js
+src/ui/               hud.js, hotbar.js, panel.js (host), inventoryPanel.js, machinePanel.js, researchPanel.js,
+                      minimap.js, tooltip.js, menu.js, debugPanel.js, touch.js, dom.js
+src/data/             items, recipes, machines, tech, theme (.json)
+tools/                build_wiki_index.py, extract_kb_numbers.py, bench.mjs, screenshot.mjs, scenarios/*.mjs
+tests/                node --test suites (belts, power, recipes, arms + save + research)
+```
 
 ## 3. Data flow
 
-(Filled in with the loop wiring.)
+```
+Input (DOM events) --actions--> Session.frame
+   PlayerController.update  -> writes player position (sim PlayerState)
+   Interaction.frame        -> world.place/remove, player.mine/craft (sim public API)
+Loop.tick (60 Hz)           -> Game.tick: climate -> power -> frost (1 Hz) -> machines -> arms -> belts -> player queue
+Sim events (EventBus)       -> 'entity:add/remove', 'tree:fell', 'research:done', 'beacon:done', 'toast'
+   BuildingView / ChunkView subscribe; UI subscribes for toasts and panels
+Loop.frame (rAF)            -> WorldView.frame: camera -> chunks -> wires -> buildings -> belt items -> sky/snow
+                               -> OcclusionDither.update (after player + camera) -> render
+                            -> HUD / hotbar / panels / minimap read the sim (never write it, except panel buttons
+                               that call sim APIs: craft, set recipe, insert/take items, start research)
+Save: SaveManager <-> Game.toJSON / Game.fromJSON (localStorage 'crw-save-v1'), autosave 45 s
+```
+
+Rules kept: `src/sim` imports nothing from DOM or three.js (checked with grep); render keeps its own
+per-entity view state (`BuildingView.vs`) instead of writing to sim objects; every file is under 300 lines.
