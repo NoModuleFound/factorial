@@ -21,6 +21,7 @@ export class OcclusionDither {
     this.patched = new WeakSet();
     this.materialMaxFade = new Map();     // material -> uniform { value } (Mode A cap per type)
     this.facilities = new Set();
+    this.foliageUniforms = new Set();
     this.activeTrees = new Set();
     this.query = [];
     this.tmp = new THREE.Vector3(); this.tmp2 = new THREE.Vector3(); this.buf = new THREE.Vector2();
@@ -56,7 +57,7 @@ export class OcclusionDither {
   register(object, { type, parts, triggerVolume, maxFade } = {}) {
     if (type === 'foliage') {
       const mats = Array.isArray(object.material) ? object.material : [object.material];
-      for (const m of mats) this.patch(m, { instanceFade: !!object.geometry.attributes.aFade, maxFade: maxFade ?? this.cfg.maxFadeFoliage });
+      for (const m of mats) this.foliageUniforms.add(this.patch(m, { instanceFade: !!object.geometry.attributes.aFade, maxFade: maxFade ?? this.cfg.maxFadeFoliage }));
       return null;
     }
     if (type === 'solid') {
@@ -89,6 +90,8 @@ export class OcclusionDither {
     this.helpers.clear();
     if (on) for (const rec of this.facilities) this.addHelper(rec);
   }
+
+  setFoliageMaxFade(v) { this.cfg.maxFadeFoliage = v; for (const u of this.foliageUniforms) u.uMaxFade.value = v; }
 
   setEnabled(on) { this.cfg.enabled = on; this.shared.uDitherOn.value = on ? 1 : 0; }
 

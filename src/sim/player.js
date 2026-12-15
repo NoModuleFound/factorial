@@ -16,7 +16,7 @@ export class PlayerState {
     this.inv = new Inventory(40, data.items);
     this.queue = [];          // [{ recipe, left }]
     this.mining = null;       // { x, y, t }
-    this.warmth = 1;
+    this.hotbar = ['runner', 'drill', 'kiln', 'arm', 'post', 'crate', 'peat_engine', 'brazier', 'station'];
   }
 
   giveStartKit() { for (const k in START_KIT) this.inv.add(k, START_KIT[k]); }
@@ -75,6 +75,6 @@ export class PlayerState {
     }
   }
 
-  toJSON() { return { x: this.x, y: this.y, inv: this.inv.toJSON(), queue: this.queue }; }
-  load(o) { this.x = o.x; this.y = o.y; this.inv.load(o.inv); this.queue = o.queue || []; }
+  toJSON() { return { x: this.x, y: this.y, inv: this.inv.toJSON(), queue: this.queue, hotbar: this.hotbar }; }
+  load(o) { this.x = o.x; this.y = o.y; this.inv.load(o.inv); this.queue = o.queue || []; if (o.hotbar) this.hotbar = o.hotbar; }
 }
