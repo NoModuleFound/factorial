@@ -1,0 +1,159 @@
+// Renders sim entities with instanced meshes; animates arms, drills, rotors, flames and status lamps.
+// Read-only view of the simulation: listens to entity:add/remove, reads entity state each frame.
+import * as THREE from 'three';
+import { buildModels, KIND_PARTS, LAMP_Y } from './models.js';
+import { InstancePool } from './instances.js';
+import { runnerTexture } from './textures.js';
+
+const ANIM = { arm: 'armArm', drill: 'drillBit', windmill: 'windRotor', flywheel: 'flyWheel', brazier: 'flame' };
+const LAMP_COLORS = { ok: new THREE.Color('#58e06a'), low: new THREE.Color('#f2c14e'), off: new THREE.Color('#e04a3a'), idle: new THREE.Color('#7d8790') };
+
+export class BuildingView {
+  constructor({ scene, mats, events, heightAt, facilities }) {
+    this.scene = scene; this.heightAt = heightAt; this.facilities = facilities;
+    this.models = buildModels();
+    this.pools = new Map();
+    this.runnerMats = {
+      runner: new THREE.MeshLambertMaterial({ map: runnerTexture('#e0a640') }),
+      fast_runner: new THREE.MeshLambertMaterial({ map: runnerTexture('#e2553f') }),
+    };
+    this.lampMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    this.vertexMat = mats.vertexFlat;
+    this.vs = new Map();
+    this.animated = new Map();    // id -> entity (entities with an animated part or lamp)
+    this.m = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.v = new THREE.Vector3(); this.s = new THREE.Vector3(1, 1, 1);
+    this.up = new THREE.Vector3(0, 1, 0); this.qa = new THREE.Quaternion();
+    this.time = 0;
+    this.unsubs = [events.on('entity:add', (e) => this.add(e)), events.on('entity:remove', (e) => this.remove(e))];
+  }
+
+  /** View-only state per entity (base height, spin angles); the sim objects are never written. */
+  state(e) {
+    let st = this.vs.get(e.id);
+    if (!st) { st = { y: this.heightAt(e.x + e.w / 2, e.y + e.h / 2), spin: 0 }; this.vs.set(e.id, st); }
+    return st;
+  }
+
+  yOf(e) { return this.state(e).y; }
+
+  pool(name, material = this.vertexMat, opts = {}) {
+    if (!this.pools.has(name)) this.pools.set(name, new InstancePool(this.scene, this.models[name], material, opts));
+    return this.pools.get(name);
+  }
+
+  /** World transform for an entity's footprint centre and facing. */
+  base(e, out) {
+    const cx = e.x + e.w / 2, cz = e.y + e.h / 2;
+    this.q.setFromAxisAngle(this.up, -e.dir * Math.PI / 2);
+    return out.compose(this.v.set(cx, this.state(e).y, cz), this.q, this.s);
+  }
+
+  add(e) {
+    if (e.def.facility) { this.facilities.add(e); this.animated.set(e.id, e); return; }
+    const m = this.base(e, this.m);
+    for (const p of KIND_PARTS[e.kind] || []) this.pool(p).add(e.id, m);
+    if (e.type === 'belt') this.pool('runnerTop:' + e.kind, this.runnerMats[e.kind], { shadows: false }).add(e.id, m);
+    if (ANIM[e.kind]) this.pool(ANIM[e.kind]).add(e.id, m);
+    if (LAMP_Y[e.kind] !== undefined) this.pool('lamp', this.lampMat, { shadows: false, colors: true }).add(e.id, m);
+    if (ANIM[e.kind] || LAMP_Y[e.kind] !== undefined) this.animated.set(e.id, e);
+  }
+
+  remove(e) {
+    if (e.def.facility) { this.facilities.remove(e); this.animated.delete(e.id); return; }
+    for (const p of this.pools.values()) p.remove(e.id);
+    this.animated.delete(e.id);
+    this.vs.delete(e.id);
+  }
+
+
+  update(dt) {
+    this.time += dt;
+    for (const kind in this.runnerMats) {
+      const t = this.runnerMats[kind].map;
+      t.offset.x -= dt * (kind === 'fast_runner' ? 4 : 2) / 1;   // texture u runs along travel
+      t.offset.x %= 1;
+    }
+    const m = this.m, q = this.q, v = this.v, s = this.s;
+    for (const e of this.animated.values()) {
+      const rot = -e.dir * Math.PI / 2;
+      const cx = e.x + e.w / 2, cz = e.y + e.h / 2, st = this.state(e), by = st.y;
+      const eff = (e.powerFactor ?? 1) * (e.frost ?? 1);
+      switch (e.kind) {
+        case 'arm': {
+          const ang = Math.PI * (1 - 2 * Math.min(0.5, e.phase));
+          q.setFromAxisAngle(this.up, rot + ang);
+          m.compose(v.set(cx, by, cz), q, s);
+          this.pools.get('armArm').set(e.id, m);
+          break;
+        }
+        case 'drill': {
+          st.spin += e.working ? dt * 6 * eff : 0;
+          q.setFromAxisAngle(this.up, st.spin);
+          m.compose(v.set(cx, by + (e.working ? Math.sin(st.spin * 0.7) * 0.15 - 0.2 : 0), cz), q, s);
+          this.pools.get('drillBit').set(e.id, m);
+          break;
+        }
+        case 'windmill': {
+          st.spin += dt * (e.output / e.def.output) * 4;
+          q.setFromAxisAngle(this.up, rot);
+          this.qa.setFromAxisAngle(v.set(1, 0, 0), st.spin);
+          q.multiply(this.qa);
+          m.compose(v.set(cx, by + 5.6, cz).addScaledVector(dirVec(e.dir, this.v2 || (this.v2 = new THREE.Vector3())), 0.55), q, s);
+          this.pools.get('windRotor').set(e.id, m);
+          break;
+        }
+        case 'flywheel': {
+          st.spin += dt * (e.stored / e.def.capacity) * 8;
+          q.setFromAxisAngle(this.up, rot);
+          this.qa.setFromAxisAngle(v.set(0, 0, 1), st.spin);
+          q.multiply(this.qa);
+          m.compose(v.set(cx, by + 0.95, cz), q, s);
+          this.pools.get('flyWheel').set(e.id, m);
+          break;
+        }
+        case 'brazier': {
+          const f = e.working ? 0.85 + 0.25 * Math.sin(this.time * 17 + e.id) : 0.001;
+          q.identity();
+          m.compose(v.set(cx, by, cz), q, this.s.set(f, f * (0.9 + 0.2 * Math.sin(this.time * 11)), f));
+          this.s.set(1, 1, 1);
+          this.pools.get('flame').set(e.id, m);
+          break;
+        }
+        default: break;
+      }
+      if (LAMP_Y[e.kind] !== undefined) this.lamp(e);
+      if (e.def.facility) this.facilities.updateLamp(e, lampColor(e));
+    }
+    for (const p of this.pools.values()) p.commit();
+  }
+
+  lamp(e) {
+    const pool = this.pools.get('lamp');
+    if (!pool) return;
+    q.identity();
+    this.m.compose(this.v.set(e.x + e.w / 2, this.state(e).y + LAMP_Y[e.kind], e.y + e.h / 2), q, this.s);
+    pool.set(e.id, this.m);
+    pool.setColor(e.id, lampColor(e));
+  }
+
+  dispose() {
+    this.unsubs.forEach((u) => u());
+    for (const p of this.pools.values()) p.dispose();
+    for (const k in this.runnerMats) { this.runnerMats[k].map.dispose(); this.runnerMats[k].dispose(); }
+  }
+}
+
+const q = new THREE.Quaternion();
+
+export function lampColor(e) {
+  const gen = e.type === 'burner_gen' || e.type === 'wind_gen' || e.type === 'storage_power';
+  if (gen) return e.net ? LAMP_COLORS.ok : LAMP_COLORS.off;
+  if (!e.net) return LAMP_COLORS.off;
+  if (!e.wants) return LAMP_COLORS.idle;
+  if ((e.powerFactor ?? 1) < 0.999) return e.powerFactor > 0 ? LAMP_COLORS.low : LAMP_COLORS.off;
+  return LAMP_COLORS.ok;
+}
+
+function dirVec(dir, out) {
+  return out.set([1, 0, -1, 0][dir], 0, [0, 1, 0, -1][dir]);
+}

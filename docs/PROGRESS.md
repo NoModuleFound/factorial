@@ -10,7 +10,7 @@ Branch: `claude/3d-refactor`
 - [ ] A3 skeleton: index.html, css/ (moved verbatim), src/ tree, wiki index tool, docs/DESIGN.md
 - [x] A4a data tables -> src/data/*.json (from KB infoboxes, renamed and rebalanced)
 - [x] A4b simulation -> src/sim/ + node tests (belt throughput, power ratio, crafting time)
-- [ ] A4c input -> src/core/input.js, src/player/
+- [x] A4c input -> src/core/input.js, src/player/
 - [ ] A4d rendering skeleton -> src/render/
 - [ ] A4e UI panels -> src/ui/
 - [ ] A4f save/load, loop, config -> src/core/
@@ -18,7 +18,7 @@ Branch: `claude/3d-refactor`
 - [ ] A6 tick PARITY.md
 
 ## Phase B: 3D world
-- [ ] B1 vendor three.js 0.170.0, importmap
+- [x] B1 vendor three.js 0.170.0, importmap
 - [ ] B2 renderer, high-angle camera (zoom/pan), lights, fog
 - [ ] B3 chunked terrain from seed, biomes (autumn + snow), resource deposits
 - [ ] B4 foliage (leaf-card trees, rocks) as InstancedMesh
