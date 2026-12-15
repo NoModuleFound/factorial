@@ -69,3 +69,10 @@ Foliage geometries share vertex/index attributes across chunks and own only `aFa
 every attribute on a geometry when it is disposed, so on chunk unload the shared attributes are
 detached from the chunk geometry before `dispose()`. Reason: fixes the small GPU leak without copying
 vertex data per chunk.
+
+## D8 Ore stones on deposits
+Deposit tiles get small low ore stones (InstancedMesh per chunk, tinted per resource) on about half
+of their tiles, on top of the ground tint. They are cosmetic and built from the worldgen deposit map,
+so they stay after a patch is mined out. They are low enough (about 0.11 m) to sit under runner tops.
+Reason: patches read at a glance from the high camera at little cost. Also fixed: chunk unload must not
+clear attributes of fully shared geometries (rocks, ore stones), only of meshes that own `aFade`.

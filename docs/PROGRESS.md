@@ -37,7 +37,7 @@ Branch: `claude/3d-refactor`
 ## Phase D
 - [x] D1 save/load localStorage (autosave 45 s, manual save, continue) - round trip tested in node
 - [x] D2 perf pass: sim 0.23 ms/tick at 500 machines + 2000 items (tools/bench.mjs); 29 draw calls in a typical view; GPU 60 FPS needs manual check
-- [~] D3 polish + docs: chunk buffer leak fixed (D7; tools/scenarios/stream.mjs: 232 geometries after 1 and 2 laps); runner curves drawn as quarter arcs both ways (tools/scenarios/curves.mjs, shots 16-17); win path verified (tools/scenarios/win.mjs, shot 18), game saved on win; touch emulated (MOBILE=1 touch.mjs) and phone layout fixed (hotbar bottom-centre, menu button clear of minimap, panels above touch buttons)
+- [~] D3 polish + docs: chunk buffer leak fixed (D7; tools/scenarios/stream.mjs: 232 geometries after 1 and 2 laps); runner curves drawn as quarter arcs both ways (tools/scenarios/curves.mjs, shots 16-17); win path verified (tools/scenarios/win.mjs, shot 18), game saved on win; touch emulated (MOBILE=1 touch.mjs) and phone layout fixed (hotbar bottom-centre, menu button clear of minimap, panels above touch buttons); ore stones on deposits (D8)
 
 ## Known problems
 - Headless Chromium here uses SwiftShader (software GL): ~2 FPS, so frame rate cannot be judged here.

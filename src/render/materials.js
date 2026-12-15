@@ -15,6 +15,7 @@ export class Materials {
     this.leafPine = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
     this.trunk = new THREE.MeshLambertMaterial({ color: p.trunk });
     this.rock = new THREE.MeshLambertMaterial({ color: p.rock, flatShading: true });
+    this.ore = new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true });   // tinted per instance
     this.ghostOk = new THREE.MeshBasicMaterial({ color: 0x66ff88, transparent: true, opacity: 0.45, depthWrite: false });
     this.ghostBad = new THREE.MeshBasicMaterial({ color: 0xff5544, transparent: true, opacity: 0.45, depthWrite: false });
     this.item = new THREE.MeshLambertMaterial({ color: 0xffffff });

@@ -94,7 +94,8 @@ export class ChunkView {
 function disposeOwnAttributes(mesh) {
   const g = mesh.geometry;
   const own = g.attributes.aFade;
-  g.attributes = own ? { aFade: own } : {};
+  if (!own) { mesh.dispose(); return; }       // geometry fully shared (rocks): nothing of its own to free
+  g.attributes = { aFade: own };
   g.index = null;
   g.dispose();
   mesh.dispose();

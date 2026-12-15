@@ -30,7 +30,10 @@ export function buildFoliageGeometries(theme) {
     return merge(out);
   };
   const rock = merge([part(ico(0.5, 0), p.rock, { sy: 0.6 })]);
-  return { trunk, broadleaf, pine: pineParts(false), pineSnow: pineParts(true), rock };
+  const ore = ico(0.2, 0); ore.scale(1, 0.55, 1);
+  const oreColors = {};
+  for (const k in theme.deposits) oreColors[k] = new THREE.Color(theme.deposits[k].color).offsetHSL(0, 0.05, 0.08);
+  return { trunk, broadleaf, pine: pineParts(false), pineSnow: pineParts(true), rock, ore, oreColors };
 }
 
 /** New geometry sharing vertex data with `base`, plus its own aFade instance attribute. */
@@ -49,7 +52,7 @@ function instancedGeo(base, count) {
  */
 export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt) {
   const list = { broadleaf: [], pine: [], pineSnow: [] };
-  const rocks = [];
+  const rocks = [], ores = [];
   for (let ty = cy * size; ty < cy * size + size; ty++) for (let tx = cx * size; tx < cx * size + size; tx++) {
     const t = world.treeAt(tx, ty);
     if (t) {
@@ -58,6 +61,8 @@ export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt
     } else if (hash2(tx, ty, gen.seed + 41) < 0.012 && !gen.isWater(tx, ty) && !world.entityAt(tx, ty)) {
       rocks.push({ tx, ty });
     }
+    const d = !t && gen.deposit(tx, ty);
+    if (d && hash2(tx, ty, gen.seed + 43) < 0.5 && !world.entityAt(tx, ty)) ores.push({ tx, ty, res: d.res });
   }
   const group = new THREE.Group();
   const trees = [];
@@ -106,7 +111,25 @@ export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt
     rm.computeBoundingSphere();
     group.add(rm);
   }
+  if (ores.length) group.add(oreStones(ores, geos, mats, heightAt));
   return { group, trees, byTile, meshes };
+}
+
+/** Low ore stones scattered over deposit tiles, tinted by resource, so patches read at a glance. */
+function oreStones(ores, geos, mats, heightAt) {
+  const mesh = new THREE.InstancedMesh(geos.ore, mats.ore, ores.length);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), v = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0), white = new THREE.Color(1, 1, 1);
+  ores.forEach((o, i) => {
+    const x = o.tx + 0.2 + hash2(o.tx, o.ty, 8) * 0.6, z = o.ty + 0.2 + hash2(o.tx, o.ty, 9) * 0.6;
+    const sc = 0.7 + hash2(o.tx, o.ty, 10) * 0.8;
+    q.setFromAxisAngle(up, hash2(o.tx, o.ty, 11) * 6.28);
+    mesh.setMatrixAt(i, m.compose(v.set(x, heightAt(x, z) - 0.02, z), q, s.set(sc, sc, sc)));
+    mesh.setColorAt(i, geos.oreColors[o.res] || white);
+  });
+  mesh.receiveShadow = true;
+  mesh.computeBoundingSphere();
+  return mesh;
 }
 
 /** Hide a felled tree's instances (scale to zero). */
