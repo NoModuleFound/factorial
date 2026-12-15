@@ -50,8 +50,10 @@ export class Session {
     this.ix.frame(dt);
     v.frame(dt);
     this.hud.setPrompt(this.ix.prompt);
-    this.fps.t += dt; this.fps.n++;
-    if (this.fps.t >= 1) { this.fps.v = this.fps.n / this.fps.t; this.fps.t = 0; this.fps.n = 0; }
+    const now = performance.now();           // real time: loop dt is clamped and would over-report
+    this.fps.n++;
+    if (!this.fps.t) this.fps.t = now;
+    if (now - this.fps.t >= 1000) { this.fps.v = (this.fps.n * 1000) / (now - this.fps.t); this.fps.t = now; this.fps.n = 0; }
     const g = this.game;
     this.hud.update(dt, g, `${Math.round(this.fps.v)} fps  machines ${g.world.machines.length + g.world.arms.length}  items ${v.items.count}`);
     this.hotbar.update(g);

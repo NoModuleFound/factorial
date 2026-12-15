@@ -36,8 +36,8 @@ export class BuildingView {
 
   yOf(e) { return this.state(e).y; }
 
-  pool(name, material = this.vertexMat, opts = {}) {
-    if (!this.pools.has(name)) this.pools.set(name, new InstancePool(this.scene, this.models[name], material, opts));
+  pool(name, material = this.vertexMat, opts = {}, model = name) {
+    if (!this.pools.has(name)) this.pools.set(name, new InstancePool(this.scene, this.models[model], material, opts));
     return this.pools.get(name);
   }
 
@@ -52,7 +52,7 @@ export class BuildingView {
     if (e.def.facility) { this.facilities.add(e); this.animated.set(e.id, e); return; }
     const m = this.base(e, this.m);
     for (const p of KIND_PARTS[e.kind] || []) this.pool(p).add(e.id, m);
-    if (e.type === 'belt') this.pool('runnerTop:' + e.kind, this.runnerMats[e.kind], { shadows: false }).add(e.id, m);
+    if (e.type === 'belt') this.pool('runnerTop:' + e.kind, this.runnerMats[e.kind], { shadows: false }, 'runnerTop').add(e.id, m);
     if (ANIM[e.kind]) this.pool(ANIM[e.kind]).add(e.id, m);
     if (LAMP_Y[e.kind] !== undefined) this.pool('lamp', this.lampMat, { shadows: false, colors: true }).add(e.id, m);
     if (ANIM[e.kind] || LAMP_Y[e.kind] !== undefined) this.animated.set(e.id, e);
