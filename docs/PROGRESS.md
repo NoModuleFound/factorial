@@ -1,6 +1,6 @@
 # Progress
 
-Current step: **A3 skeleton**
+Current step: **A4c input**
 Branch: `claude/3d-refactor`
 
 ## Phase A: split / modular foundation
@@ -9,7 +9,7 @@ Branch: `claude/3d-refactor`
 - [x] A2 docs/PARITY.md (Carry / Adapt / Dropped)
 - [ ] A3 skeleton: index.html, css/ (moved verbatim), src/ tree, wiki index tool, docs/DESIGN.md
 - [x] A4a data tables -> src/data/*.json (from KB infoboxes, renamed and rebalanced)
-- [ ] A4b simulation -> src/sim/ + node tests (belt throughput, power ratio, crafting time)
+- [x] A4b simulation -> src/sim/ + node tests (belt throughput, power ratio, crafting time)
 - [ ] A4c input -> src/core/input.js, src/player/
 - [ ] A4d rendering skeleton -> src/render/
 - [ ] A4e UI panels -> src/ui/
