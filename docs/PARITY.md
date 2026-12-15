@@ -15,7 +15,7 @@ brief requires. Each row has a plan and a status.
 | Rotate-to-landscape notice on portrait phones | Carry | needs manual check |
 | Main menu: Start new game / Continue (load last save) / Fullscreen | Carry | OK (headless: new game; continue needs manual check) |
 | Pause menu (Esc): Resume / Save / New game | Carry | OK (headless ui scenario: Esc, Save -> localStorage, Resume) |
-| Death/win screens ("YOU DIED", "RESCUED") | Adapt: win screen "RESCUED" when the signal beacon completes; no death | needs manual check (win path: beacon:done -> menu 'win') |
+| Death/win screens ("YOU DIED", "RESCUED") | Adapt: win screen "RESCUED" when the signal beacon completes; no death | OK (tools/scenarios/win.mjs: beacon charged to 150 -> RESCUED screen, 18-win.png; Keep building resumes) |
 | Settings: volume, mouse sensitivity, invert Y, quality, tilt-to-look | Adapt: volume, quality, pan sensitivity (tilt/invert dropped: no free-look camera) | needs manual check |
 | Settings persisted in localStorage (`cr-settings`) | Carry | needs manual check |
 | Controls help (keyboard + touch lists in menu) | Carry (new bindings) | OK (headless: 0-menu.png) |
@@ -65,8 +65,8 @@ brief requires. Each row has a plan and a status.
 | Tent, sleeping | Dropped | n/a |
 | Wolves AI, combat | Dropped (enemies optional per brief) | n/a |
 | Food, bandages, cooking | Dropped | n/a |
-| Huts, mine, radio tower POIs | Adapt: radio tower becomes the Signal Beacon goal | needs manual check (beacon building) |
-| Rescue win condition | Adapt: beacon fed with parts -> RESCUED | needs manual check |
+| Huts, mine, radio tower POIs | Adapt: radio tower becomes the Signal Beacon goal | OK (beacon placed, powered and charged in win.mjs) |
+| Rescue win condition | Adapt: beacon fed with parts -> RESCUED | OK (win.mjs; full playthrough length needs manual check) |
 
 ## Factory (New, required by brief)
 | Feature | Plan | Status |

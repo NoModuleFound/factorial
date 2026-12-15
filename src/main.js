@@ -51,7 +51,7 @@ async function boot() {
       else if (a === 'settings') audio.setVolume(settings.get('volume'));
     },
   });
-  events.on('game:won', () => { mode = 'menu'; menu.show('win', true); });
+  events.on('game:won', () => { mode = 'menu'; if (session) saves.save(session.game, true); menu.show('win', true); });
   addEventListener('beforeunload', () => { if (session && mode !== 'menu') saves.save(session.game, true); });
 
   const loop = new Loop({
