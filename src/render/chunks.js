@@ -1,7 +1,7 @@
 // Streams terrain + foliage chunks around the camera focus; only nearby chunks exist.
 import * as THREE from 'three';
 import { buildTerrainChunk, surfaceHeight } from './terrain.js';
-import { buildChunkFoliage, buildFoliageGeometries, hideTree } from './foliage.js';
+import { buildChunkFoliage, buildFoliageGeometries, hideTree, hideProps } from './foliage.js';
 import { WORLD_HALF } from '../sim/worldgen.js';
 
 export class ChunkView {
@@ -11,7 +11,8 @@ export class ChunkView {
     this.chunks = new Map();            // "cx,cy" -> { group, foliage }
     this.listeners = { add: [], remove: [] };
     this.heightAt = (x, z) => surfaceHeight(gen, x, z);
-    this.unsub = events.on('tree:fell', ({ x, y }) => this.onFell(x, y));
+    const offs = [events.on('tree:fell', ({ x, y }) => this.onFell(x, y)), events.on('entity:add', (e) => this.onBuild(e))];
+    this.unsub = () => offs.forEach((u) => u());
     this.maxPerFrame = 2;
   }
 
@@ -69,6 +70,17 @@ export class ChunkView {
     const c = this.chunks.get(cx + ',' + cy);
     const rec = c && c.foliage.byTile.get(x + ',' + y);
     if (rec) hideTree(rec, c.foliage.meshes);
+  }
+
+  /** Hide rocks and ore stones under a new building (rocks also one tile around it: they are wide). */
+  onBuild(e) {
+    for (let y = e.y - 1; y < e.y + e.h + 1; y++) for (let x = e.x - 1; x < e.x + e.w + 1; x++) {
+      const [cx, cy] = this.chunkOf(x, y);
+      const c = this.chunks.get(cx + ',' + cy);
+      if (!c) continue;
+      const inside = x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h;
+      hideProps(c.foliage.props, x, y, inside ? 0 : 1);
+    }
   }
 
   /** All tree records of loaded chunks near a point (for occlusion and collision). */

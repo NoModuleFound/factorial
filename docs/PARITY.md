@@ -84,4 +84,4 @@ brief requires. Each row has a plan and a status.
 | Build ghost, rotate, snap, remove | New | OK (headless 7-ghost.png) |
 | OcclusionDither Mode A (foliage) / Mode B (facilities) + debug O/P/panel | New | OK (headless 4-station-inside, 5-canopy, 15-canopy-resized); 'no shimmer while moving' needs manual check |
 | Save/load to localStorage | Carry | OK (node round-trip test + headless save) |
-| 60 FPS with 300 machines / 2000 belt items | New | needs manual check (sim 0.23 ms/tick at 500 machines + 2000 items, tools/bench.mjs; GPU FPS not measurable on SwiftShader) |
+| 60 FPS with 300 machines / 2000 belt items | New | needs manual check (sim 0.23 ms/tick at 500 machines + 2000 items, tools/bench.mjs; render stress 52 draw calls, ~1 ms CPU per frame, tools/scenarios/stress.mjs; GPU FPS not measurable on SwiftShader) |

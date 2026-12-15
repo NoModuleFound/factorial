@@ -58,7 +58,7 @@ export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt
     if (t) {
       const kind = t.kind === 'broadleaf' ? 'broadleaf' : gen.snowiness(tx, ty) > 0.35 ? 'pineSnow' : 'pine';
       list[kind].push({ tx, ty, t });
-    } else if (hash2(tx, ty, gen.seed + 41) < 0.012 && !gen.isWater(tx, ty) && !world.entityAt(tx, ty)) {
+    } else if (hash2(tx, ty, gen.seed + 41) < 0.012 && !gen.isWater(tx, ty) && !entityNear(world, tx, ty, 1)) {
       rocks.push({ tx, ty });
     }
     const d = !t && gen.deposit(tx, ty);
@@ -66,6 +66,12 @@ export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt
   }
   const group = new THREE.Group();
   const trees = [];
+  const props = new Map();     // "x,y" -> [{ mesh, i, margin }]: rocks and ore stones to hide under buildings
+  const addProp = (tx, ty, mesh, i, margin) => {
+    const k = tx + ',' + ty;
+    if (!props.has(k)) props.set(k, []);
+    props.get(k).push({ mesh, i, margin });
+  };
   const byTile = new Map();
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), v = new THREE.Vector3();
   const up = new THREE.Vector3(0, 1, 0);
@@ -106,13 +112,18 @@ export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt
       q.setFromAxisAngle(up, hash2(r.tx, r.ty, 6) * 6.28);
       m.compose(v.set(x, heightAt(x, z), z), q, s.set(sc, sc, sc));
       rm.setMatrixAt(i, m);
+      addProp(r.tx, r.ty, rm, i, 1);
     });
     rm.castShadow = rm.receiveShadow = true;
     rm.computeBoundingSphere();
     group.add(rm);
   }
-  if (ores.length) group.add(oreStones(ores, geos, mats, heightAt));
-  return { group, trees, byTile, meshes };
+  if (ores.length) {
+    const om = oreStones(ores, geos, mats, heightAt);
+    ores.forEach((o, i) => addProp(o.tx, o.ty, om, i, 0));
+    group.add(om);
+  }
+  return { group, trees, byTile, meshes, props };
 }
 
 /** Low ore stones scattered over deposit tiles, tinted by resource, so patches read at a glance. */
@@ -130,6 +141,19 @@ function oreStones(ores, geos, mats, heightAt) {
   mesh.receiveShadow = true;
   mesh.computeBoundingSphere();
   return mesh;
+}
+
+function entityNear(world, tx, ty, r) {
+  for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (world.entityAt(tx + dx, ty + dy)) return true;
+  return false;
+}
+
+/** Hide rocks / ore stones on a tile (a building was placed over or, for rocks, next to it). */
+export function hideProps(props, tx, ty, margin) {
+  const list = props.get(tx + ',' + ty);
+  if (!list) return;
+  const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+  for (const p of list) if (p.margin >= margin) { p.mesh.setMatrixAt(p.i, zero); p.mesh.instanceMatrix.needsUpdate = true; }
 }
 
 /** Hide a felled tree's instances (scale to zero). */
