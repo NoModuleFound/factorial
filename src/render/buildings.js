@@ -20,11 +20,13 @@ export class BuildingView {
     this.lampMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     this.vertexMat = mats.vertexFlat;
     this.vs = new Map();
+    this.belts = new Map(); this.beltCheck = 0;
     this.animated = new Map();    // id -> entity (entities with an animated part or lamp)
     this.m = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.v = new THREE.Vector3(); this.s = new THREE.Vector3(1, 1, 1);
     this.up = new THREE.Vector3(0, 1, 0); this.qa = new THREE.Quaternion();
     this.time = 0;
-    this.unsubs = [events.on('entity:add', (e) => this.add(e)), events.on('entity:remove', (e) => this.remove(e))];
+    const touch = (fn) => (e) => { fn(e); this.beltCheck = 30; };
+    this.unsubs = [events.on('entity:add', touch((e) => this.add(e))), events.on('entity:remove', touch((e) => this.remove(e)))];
   }
 
   /** View-only state per entity (base height, spin angles); the sim objects are never written. */
@@ -51,14 +53,36 @@ export class BuildingView {
   add(e) {
     if (e.def.facility) { this.facilities.add(e); this.animated.set(e.id, e); return; }
     const m = this.base(e, this.m);
-    for (const p of KIND_PARTS[e.kind] || []) this.pool(p).add(e.id, m);
-    if (e.type === 'belt') this.pool('runnerTop:' + e.kind, this.runnerMats[e.kind], { shadows: false }, 'runnerTop').add(e.id, m);
+    if (e.type === 'belt') { this.addBelt(e, m); this.belts.set(e.id, e); }
+    else for (const p of KIND_PARTS[e.kind] || []) this.pool(p).add(e.id, m);
     if (ANIM[e.kind]) this.pool(ANIM[e.kind]).add(e.id, m);
     if (LAMP_Y[e.kind] !== undefined) this.pool('lamp', this.lampMat, { shadows: false, colors: true }).add(e.id, m);
     if (ANIM[e.kind] || LAMP_Y[e.kind] !== undefined) this.animated.set(e.id, e);
   }
 
+  /** Straight or curved runner, chosen from the sim's input direction. */
+  addBelt(e, m) {
+    const turn = (e.dir - e.inDir + 4) % 4;
+    const c = turn === 1 || turn === 3 ? 'Curve' : '';
+    const top = c ? 'runnerCurveTop' + turn : 'runnerTop', frame = c ? 'runnerCurveFrame' + turn : 'runnerFrame';
+    this.pool(frame).add(e.id, m);
+    this.pool(top + ':' + e.kind, this.runnerMats[e.kind], { shadows: false }, top).add(e.id, m);
+    this.state(e).inDir = e.inDir;
+  }
+
+  /** Belt shapes change when neighbours are added or removed: recheck for a short while after. */
+  refreshBelts() {
+    if (this.beltCheck <= 0) return;
+    this.beltCheck--;
+    for (const e of this.belts.values()) {
+      if (this.state(e).inDir === e.inDir) continue;
+      for (const p of this.pools.values()) p.remove(e.id);
+      this.addBelt(e, this.base(e, this.m));
+    }
+  }
+
   remove(e) {
+    this.belts.delete(e.id);
     if (e.def.facility) { this.facilities.remove(e); this.animated.delete(e.id); return; }
     for (const p of this.pools.values()) p.remove(e.id);
     this.animated.delete(e.id);
@@ -73,6 +97,7 @@ export class BuildingView {
       t.offset.x -= dt * (kind === 'fast_runner' ? 4 : 2) / 1;   // texture u runs along travel
       t.offset.x %= 1;
     }
+    this.refreshBelts();
     const m = this.m, q = this.q, v = this.v, s = this.s;
     for (const e of this.animated.values()) {
       const rot = -e.dir * Math.PI / 2;

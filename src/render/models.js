@@ -17,6 +17,13 @@ export function buildModels() {
     g.translate(0, 0.14, 0);
     return g;
   })();
+  for (const turn of [1, 3]) {   // curved runners: turn 1 = entering from the left side, 3 = from the right
+    M['runnerCurveTop' + turn] = curveGeo(turn, 0.11, 0.89, 0.14);
+    M['runnerCurveFrame' + turn] = merge([
+      part(curveGeo(turn, 0.0, 0.12, 0.17), DARK), part(curveGeo(turn, 0.88, 1.0, 0.17), DARK),
+      part(curveGeo(turn, 0.1, 0.9, 0.08), METAL),
+    ]);
+  }
   M.armBase = merge([part(cyl(0.3, 0.36, 0.25, 8), DARK, { y: 0.12 }), part(cyl(0.08, 0.08, 0.5, 6), BRASS, { y: 0.45 })]);
   M.armArm = merge([   // pivot at origin, pointing +x, lifted
     part(box(0.95, 0.09, 0.09), BRASS, { x: 0.42, y: 0.7 }),
@@ -93,10 +100,36 @@ export function buildModels() {
 
 /** Which models make up each building kind: static parts + animated parts. */
 export const KIND_PARTS = {
-  runner: ['runnerFrame'], fast_runner: ['runnerFrame'], arm: ['armBase'], drill: ['drill'], kiln: ['kiln'],
+  arm: ['armBase'], drill: ['drill'], kiln: ['kiln'],
   bench: ['bench'], crate: ['crate'], post: ['post'], peat_engine: ['peat_engine'], windmill: ['windmill'],
   flywheel: ['flywheel'], brazier: ['brazier'], beacon: ['beacon'],
 };
 
 /** Height of the status lamp above the ground per kind. */
 export const LAMP_Y = { drill: 3.0, kiln: 2.5, bench: 2.2, arm: 1.0, station: 4.6, beacon: 8.5, peat_engine: 3.2, windmill: 6.1, flywheel: 1.8 };
+
+/**
+ * Quarter-annulus in a tile (travel exits along +x). The arc centre is the tile corner shared by the
+ * entry and exit edges; u runs along travel (0..1 like a straight runner), v across.
+ */
+function curveGeo(turn, r0, r1, y, seg = 8) {
+  const sgn = turn === 1 ? 1 : -1, cz = 0.5 * sgn;
+  const pos = [], uv = [], nrm = [], idx = [];
+  for (let i = 0; i <= seg; i++) {
+    const t = i / seg, a = Math.PI + sgn * t * Math.PI / 2;
+    for (const [j, r] of [[0, r0], [1, r1]]) {
+      pos.push(0.5 + r * Math.cos(a), y, cz + r * Math.sin(a));
+      uv.push(t, j); nrm.push(0, 1, 0);
+    }
+  }
+  for (let i = 0; i < seg; i++) {
+    const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+    if (sgn > 0) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
