@@ -8,7 +8,7 @@ Branch: `claude/3d-refactor`
 - [x] A1 map factorial.html -> docs/ARCHITECTURE.md
 - [x] A2 docs/PARITY.md (Carry / Adapt / Dropped)
 - [ ] A3 skeleton: index.html, css/ (moved verbatim), src/ tree, wiki index tool, docs/DESIGN.md
-- [ ] A4a data tables -> src/data/*.json (from KB infoboxes, renamed and rebalanced)
+- [x] A4a data tables -> src/data/*.json (from KB infoboxes, renamed and rebalanced)
 - [ ] A4b simulation -> src/sim/ + node tests (belt throughput, power ratio, crafting time)
 - [ ] A4c input -> src/core/input.js, src/player/
 - [ ] A4d rendering skeleton -> src/render/

@@ -1,0 +1,12 @@
+{
+  "hand_tools":     { "name": "Hand Tools",     "cost": 0,   "time": 0,  "requires": [], "unlocks": ["runner","drill","kiln","crate","post","peat_engine","brazier","station","cog","journal","iron_bar","tin_bar"], "researched": true },
+  "arms":           { "name": "Arms",           "cost": 10,  "time": 10, "requires": ["hand_tools"], "unlocks": ["arm"] },
+  "tin_working":    { "name": "Tin Working",    "cost": 10,  "time": 10, "requires": ["hand_tools"], "unlocks": ["tin_wire","relay"] },
+  "kilnworks":      { "name": "Kilnworks",      "cost": 15,  "time": 10, "requires": ["hand_tools"], "unlocks": ["brick"] },
+  "windmills":      { "name": "Windmills",      "cost": 20,  "time": 15, "requires": ["tin_working"], "unlocks": ["windmill"] },
+  "flywheels":      { "name": "Flywheels",      "cost": 30,  "time": 15, "requires": ["windmills"], "unlocks": ["flywheel"] },
+  "bench_assembly": { "name": "Bench Assembly", "cost": 30,  "time": 15, "requires": ["arms","tin_working"], "unlocks": ["bench"] },
+  "fast_runners":   { "name": "Fast Runners",   "cost": 40,  "time": 20, "requires": ["bench_assembly"], "unlocks": ["fast_runner"] },
+  "insulation":     { "name": "Insulation",     "cost": 40,  "time": 20, "requires": ["kilnworks"], "unlocks": [], "effect": { "frostHalf": true } },
+  "signal_beacon":  { "name": "Signal Beacon",  "cost": 100, "time": 30, "requires": ["fast_runners","flywheels","insulation"], "unlocks": ["beacon_core","beacon"] }
+}

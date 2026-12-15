@@ -1,0 +1,16 @@
+{
+  "runner":      { "size": [1,1], "type": "belt",    "speed": 2.0, "power": 0 },
+  "fast_runner": { "size": [1,1], "type": "belt",    "speed": 4.0, "power": 0 },
+  "arm":         { "size": [1,1], "type": "arm",     "cycle": 1.2, "power": 12 },
+  "drill":       { "size": [2,2], "type": "drill",   "rate": 0.5, "power": 80, "heat": 0 },
+  "kiln":        { "size": [2,2], "type": "crafter", "speed": 1.0, "power": 90, "category": "kiln", "heat": 8, "heatRadius": 3 },
+  "bench":       { "size": [3,3], "type": "crafter", "speed": 0.75, "power": 75, "category": "bench" },
+  "crate":       { "size": [1,1], "type": "storage", "slots": 16, "power": 0 },
+  "post":        { "size": [1,1], "type": "post",    "supply": 3, "reach": 8, "power": 0 },
+  "peat_engine": { "size": [2,3], "type": "burner_gen", "output": 300, "power": 0 },
+  "windmill":    { "size": [2,2], "type": "wind_gen", "output": 120, "power": 0 },
+  "flywheel":    { "size": [2,2], "type": "storage_power", "capacity": 5000, "rate": 300, "power": 0 },
+  "brazier":     { "size": [1,1], "type": "heater",  "heat": 14, "heatRadius": 6, "burnRate": 0.02, "power": 0 },
+  "station":     { "size": [5,5], "type": "lab",     "speed": 1.0, "power": 60, "facility": true },
+  "beacon":      { "size": [3,3], "type": "beacon",  "power": 250 }
+}
