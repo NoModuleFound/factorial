@@ -1,7 +1,7 @@
 /* Cold Ridge Works additions on top of legacy.css (hotbar, panels, minimap, tooltip, debug). */
 #b-power{--c:#d6b13a}#b-warmth{--c:#3f8fd4}#b-research{--c:#c4453a}#b-beacon{--c:#f2c14e}
 #hotbar{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto}
-.slot{position:relative;width:52px;height:52px;background:#000a;border:1px solid #fff3;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;text-align:center;line-height:1.1}
+.slot{position:relative;width:52px;height:52px;background:#000a;border:1px solid #fff3;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;text-align:center;line-height:1.1;overflow:hidden;overflow-wrap:anywhere;padding:0 2px;box-sizing:border-box}
 .slot.sel{border-color:#ffd37a;box-shadow:0 0 0 1px #ffd37a}
 .slot .sw{position:absolute;left:5px;top:5px;width:12px;height:12px;border-radius:3px}
 .slot .n{position:absolute;right:4px;bottom:2px;font-weight:700;font-size:11px;text-shadow:0 1px 2px #000}
@@ -27,4 +27,10 @@
 #debug input{width:120px}
 #status{white-space:pre}
 #tbtns{grid-template-columns:repeat(3,60px)}
-@media (pointer:coarse){#minimap canvas{width:110px;height:110px}.slot{width:44px;height:44px}#hotbar{bottom:auto;top:max(66px,env(safe-area-inset-top))}}
+#panel{z-index:20}
+/* Touch: hotbar sits bottom-centre between the stick and the buttons; menu button top-left, clear of the minimap. */
+@media (pointer:coarse){#minimap canvas{width:110px;height:110px}.slot{width:44px;height:44px}
+  #hotbar{bottom:max(8px,env(safe-area-inset-bottom));gap:3px}
+  #touch #tMenu{left:10px;right:auto;top:calc(max(8px,env(safe-area-inset-top)) + 34px)}
+  #panel{max-height:calc(100vh - 16px);width:min(760px,96vw)}}
+@media (pointer:coarse) and (max-width:900px){.slot{width:40px;height:40px;font-size:8.5px;padding-top:9px}.slot .sw{width:9px;height:9px;left:3px;top:3px}}

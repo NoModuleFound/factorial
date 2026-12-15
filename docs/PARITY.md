@@ -38,7 +38,7 @@ brief requires. Each row has a plan and a status.
 | Q drop / RMB | Adapt: Q clears hand, RMB removes building | OK (headless: RMB removed a placed runner) |
 | 1-3 tool select | Adapt: 1-9 hotbar | OK (headless: Digit1 selects runner, click places) |
 | Esc pause, M mute | Carry | OK Esc (headless); mute needs manual check |
-| Touch: left stick (push far to run), buttons | Carry: stick + USE/ROT/E/build buttons, pinch zoom | needs manual check |
+| Touch: left stick (push far to run), buttons | Carry: stick + USE/ROT/E/build buttons, pinch zoom | OK in emulation (MOBILE=1 tools/scenarios/touch.mjs: stick walks, pinch zooms, INV opens; shots 19-20); real device feel needs manual check |
 | Gamepad: sticks move, buttons act | Adapt: left stick move, A use, Y rotate (needs manual check) | needs manual check |
 
 ## World and visuals
