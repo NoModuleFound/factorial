@@ -95,3 +95,11 @@ Cost: about 940 triangles per broadleaf and 310 per pine (low quality: 550 and 1
 and no crossed fronds). That is 118k vs 50k triangles in the close forest view, and 544k vs 123k in the
 zoomed-out stress view. Per chunk there are 2 draw calls per species variant present (74 calls in the stress
 view). Steady-state frame CPU stays ~1.5 ms + ~3 ms render submit; real-GPU FPS still needs a manual check.
+
+## D10 Outside assets allowed; realistic look
+User decision (2026-12-16): drop the "all art must be original, procedural or low-poly" rule and aim
+for a realistic game using models found online. New rule (CLAUDE.md): outside assets are allowed when
+their licence permits it (CC0 preferred, CC-BY/MIT with credit), each listed in `CREDITS.md`, files in
+`assets/`. Kept on purpose: no Factorio or other commercial-game assets, names or text (including
+`factorio_kb_slim/` and `ref/` images), because those are copyrighted and cannot be shipped.
+First source: Poly Haven (CC0 photo-scanned models and PBR textures).
