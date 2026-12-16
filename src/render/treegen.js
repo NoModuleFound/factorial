@@ -138,12 +138,15 @@ export function pineTree(seed, low = false) {
     pts.push(new V(lean.x * t * H, t * H, lean.z * t * H));
     radii.push(0.2 * (1 - t * 0.9));
   }
-  wood.tube(pts, radii, 6, (q) => barkShade(q, 0));
-  const tiers = low ? 8 : 11;
+  // Only the lower 60% of the stem is drawn: above that it is hidden in needles on a real fir, and from
+  // the high camera a full-length trunk shows through the fronds as a pole.
+  const shown = Math.ceil(pts.length * 0.6);
+  wood.tube(pts.slice(0, shown), radii.slice(0, shown).map((r, i) => (i === shown - 1 ? r * 0.3 : r)), 6, (q) => barkShade(q, 0));
+  const tiers = low ? 9 : 13;
   for (let i = 0; i < tiers; i++) {
-    const t = i / (tiers - 1), y = 0.9 + t * (H - 1.25);
-    const L = 0.3 + 1.6 * Math.pow(1 - t, 1.05) * (0.9 + rand() * 0.2);
-    const n = t > 0.8 ? 4 : 5 + Math.floor(rand() * 2), phase = rand() * Math.PI * 2;
+    const t = i / (tiers - 1), y = 0.7 + t * (H - 1.05);
+    const L = 0.35 + 1.85 * Math.pow(1 - t, 1.0) * (0.9 + rand() * 0.2);
+    const n = t > 0.8 ? 5 : 6 + Math.floor(rand() * 2), phase = rand() * Math.PI * 2;
     const axis = along(pts, y / H);
     for (let b = 0; b < n; b++) {
       const a = phase + (b / n) * Math.PI * 2 + (rand() - 0.5) * 0.4;
@@ -151,7 +154,7 @@ export function pineTree(seed, low = false) {
       const side = new V().crossVectors(UP, d).normalize();
       const roll = (rand() - 0.5) * 0.4;
       side.applyAxisAngle(d, roll);
-      const W = L * 0.69;                                   // frond image aspect (352 / 512)
+      const W = L * 0.69 * 1.25;                            // frond image aspect (352 / 512), widened to close gaps
       const normal = (q) => new V(q.x - axis.x, 0, q.z - axis.z).normalize().multiplyScalar(0.7).add(new V(0, 0.75, 0)).normalize();
       const color = (q) => { const k = 0.7 + 0.3 * Math.min(1, Math.hypot(q.x - axis.x, q.z - axis.z) / (L + 0.1)); return [k, k, k]; };
       const o = axis.clone().addScaledVector(d, 0.05).addScaledVector(side, -W / 2);

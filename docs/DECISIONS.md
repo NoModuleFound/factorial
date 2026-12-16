@@ -112,3 +112,16 @@ on the needles facing the camera, which face the sky once the card lies flat), a
 broadleaf canopy, clipped to ragged spheres and recoloured to autumn, become a 2x2 leaf-cluster atlas.
 Our generated trees (D9) keep their shapes and costs and use these cards. Source scans stay in `.cache/`
 (not committed); only the ~1.8 MB of baked PNGs are in `assets/foliage/`.
+
+## D12 PBR lighting from an HDRI; textured terrain
+- All materials are now MeshStandardMaterial (rough, non-metal by default), lit by a CC0 HDRI
+  (autumn_hill_view, 1k .hdr, prefiltered with PMREM) as scene.environment. Sky scales
+  environmentIntensity with daylight; the hemisphere light is weaker and mainly tints nights.
+- Fixed: Sky used to set fog/background on a child group, so three.js ignored them (fog never showed).
+  Lights stay in the session group; fog, background and environment are set on the scene.
+- Terrain: four CC0 ground scans (leafy grass, forest leaves, rock ground, snow) blended per vertex by
+  `aSplat` weights (forest where trees stand within 2 tiles, rock on slopes/shores/ore patches with the ore
+  tint, snow by snowiness). Sampled in world space at two scales (one rotated) to hide tiling; normal maps
+  blended in a world-aligned tangent frame. Diffuse 1k, normals resized to 512 (2.1 MB in total).
+- Pines draw only the lower 60% of the trunk and wider fronds: a full trunk showed through the fronds
+  as a pole from the high camera.

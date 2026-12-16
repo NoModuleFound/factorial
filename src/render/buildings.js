@@ -1,6 +1,7 @@
 // Renders sim entities with instanced meshes; animates arms, drills, rotors, flames and status lamps.
 // Read-only view of the simulation: listens to entity:add/remove, reads entity state each frame.
 import * as THREE from 'three';
+import { std } from './materials.js';
 import { buildModels, KIND_PARTS, LAMP_Y } from './models.js';
 import { InstancePool } from './instances.js';
 import { runnerTexture } from './textures.js';
@@ -14,8 +15,8 @@ export class BuildingView {
     this.models = buildModels();
     this.pools = new Map();
     this.runnerMats = {
-      runner: new THREE.MeshLambertMaterial({ map: runnerTexture('#e0a640') }),
-      fast_runner: new THREE.MeshLambertMaterial({ map: runnerTexture('#e2553f') }),
+      runner: std({ map: runnerTexture('#e0a640'), roughness: 0.7 }),
+      fast_runner: std({ map: runnerTexture('#e2553f'), roughness: 0.7 }),
     };
     this.lampMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     this.vertexMat = mats.vertexFlat;

@@ -1,8 +1,9 @@
 // WorldView: composes every render module for one game session. Reads sim state, never writes it.
 import * as THREE from 'three';
-import { Materials } from './materials.js';
+import { Materials, std } from './materials.js';
 import { CameraRig } from './camera.js';
 import { Sky } from './sky.js';
+import { Environment } from './environment.js';
 import { ChunkView } from './chunks.js';
 import { BuildingView } from './buildings.js';
 import { FacilityView } from './facility.js';
@@ -25,7 +26,8 @@ export class WorldView {
     this.heightAt = (x, z) => surfaceHeight(game.gen, x, z);
     this.rig = new CameraRig(config.camera);
     renderer.onSize((w, h) => this.rig.setAspect(w, h));
-    this.sky = new Sky(this.root, theme, renderer.low);
+    this.sky = new Sky(this.root, theme, renderer.low, scene);
+    this.env = new Environment(renderer.gl, scene);
     this.root.add(buildWater(this.mats.water));
     this.chunks = new ChunkView({ scene: this.root, world: game.world, gen: game.gen, theme, mats: this.mats, size: config.chunk, radius: renderer.low ? 2 : 3, low: renderer.low, events });
     this.facilities = new FacilityView({ scene: this.root, mats: this.mats, heightAt: this.heightAt });
@@ -34,7 +36,7 @@ export class WorldView {
     this.ghost = new Ghost(this.root, this.mats, this.buildings.models);
     this.wires = new WireView(this.root, (e) => this.buildings.yOf(e));
     this.snow = new Snowfall(this.root);
-    this.playerMat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+    this.playerMat = std({ vertexColors: true, flatShading: true, roughness: 0.8 });
     this.player = new PlayerModel(this.root, this.playerMat);
     this.playerPos = new THREE.Vector3();
     this.treeBuf = [];
@@ -89,6 +91,7 @@ export class WorldView {
     this.items.dispose();
     this.dither.dispose();
     this.renderer.scene.remove(this.root);
+    this.env.dispose();
     this.mats.dispose();
   }
 }

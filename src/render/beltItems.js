@@ -1,6 +1,7 @@
 // Draws every item on runners (and in arm hands) with one InstancedMesh, rewritten each frame.
 // No allocations in the per-frame loop.
 import * as THREE from 'three';
+import { std } from './materials.js';
 
 const DX = [1, 0, -1, 0], DZ = [0, 1, 0, -1];
 const ITEM_Y = 0.27;
@@ -13,7 +14,7 @@ export class BeltItemView {
     const g = new THREE.BoxGeometry(0.24, 0.2, 0.24);
     g.translate(0, 0.1, 0);
     this.geo = g;
-    this.mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+    this.mat = std({ color: 0xffffff, roughness: 0.6 });
     this.capacity = 0;
     this.grow(4096);
     this.m = new THREE.Matrix4();
