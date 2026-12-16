@@ -1,10 +1,12 @@
 // Placement ghost: translucent copy of the building model, green when valid, red when blocked.
 import * as THREE from 'three';
 import { footprint } from '../sim/grid.js';
+import { ghostGeometry } from './modelFit.js';
 
 export class Ghost {
-  constructor(scene, mats, models) {
-    this.scene = scene; this.mats = mats; this.models = models;
+  constructor(scene, mats, models, fitted = () => null) {
+    this.scene = scene; this.mats = mats; this.models = models; this.fitted = fitted;
+    this.ghostGeos = new Map();
     this.group = new THREE.Group();
     this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), mats.ghostOk);
     this.arrow = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.45, 4), mats.ghostOk);
@@ -17,6 +19,11 @@ export class Ghost {
   }
 
   geometryFor(kind, def) {
+    const f = this.fitted(kind, def);
+    if (f) {
+      if (!this.ghostGeos.has(kind)) this.ghostGeos.set(kind, ghostGeometry(f.parts));
+      return this.ghostGeos.get(kind);
+    }
     const parts = { runner: 'runnerFrame', fast_runner: 'runnerFrame', arm: 'armBase', station: null };
     const name = kind in parts ? parts[kind] : kind;
     if (name && this.models[name]) return this.models[name];

@@ -17,3 +17,10 @@ Third-party assets used by Cold Ridge Works. Each entry: asset, author, source, 
 | Pine Bark texture (`assets/bark/pine_bark_*`) | Dimitrios Savva | https://polyhaven.com/a/pine_bark | CC0 |
 | Bark Brown 02 texture (`assets/bark/bark_brown_02_*`) | Rob Tuytel | https://polyhaven.com/a/bark_brown_02 | CC0 |
 | Rust Coarse 01, Planks Brown 10, Castle Brick 02 Red, Castle Wall Slates (`assets/materials/`, 512) | Dimitrios Savva, Rico Cilliers, Rob Tuytel | https://polyhaven.com/a/rust_coarse_01, https://polyhaven.com/a/planks_brown_10, https://polyhaven.com/a/castle_brick_02_red, https://polyhaven.com/a/castle_wall_slates | CC0 |
+| Portable Generator (Peat Engine, `assets/models/peat_engine.glb`) | James Ray Cock | https://polyhaven.com/a/portable_generator | CC0 |
+| Old Military Crate (Crate, `assets/models/crate.glb`) | Jack Mava | https://polyhaven.com/a/old_military_crate | CC0 |
+| Barrel Stove (Brazier, `assets/models/brazier.glb`) | MP | https://polyhaven.com/a/barrel_stove | CC0 |
+| Old Drill Press (Drill, `assets/models/drill.glb`) | Harsh Vardhan Singh | https://polyhaven.com/a/old_drill_press | CC0 |
+| Tool Cart (Bench, `assets/models/bench.glb`) | Savva Zakharov | https://polyhaven.com/a/tool_cart | CC0 |
+| Modular Electricity Poles (Cable Post, assembled from pole, crossarm and insulators) | James Ray Cock | https://polyhaven.com/a/modular_electricity_poles | CC0 |
+| Barrel_01, Propane Tank, Metal Jerrycan Green, Old Tyre (camp props, `assets/models/prop_*.glb`) | Jorge Camacho, Slinc, Ulan Cabanilla, MP | https://polyhaven.com/a/Barrel_01, https://polyhaven.com/a/propane_tank, https://polyhaven.com/a/metal_jerrycan_green, https://polyhaven.com/a/old_tyre | CC0 |

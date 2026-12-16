@@ -19,7 +19,7 @@ import { TouchControls } from './ui/touch.js';
 import { $ } from './ui/dom.js';
 
 async function boot() {
-  const [data, assets] = await Promise.all([loadData(), loadRenderAssets().catch(() => ({ rocks: [] }))]);
+  const [data, assets] = await Promise.all([loadData(), loadRenderAssets().catch(() => ({ rocks: [], models: {} }))]);
   const events = new EventBus();
   const settings = new Settings(CONFIG.settingsKey);
   const canvas = $('c');

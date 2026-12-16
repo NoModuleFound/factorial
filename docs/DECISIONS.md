@@ -134,3 +134,17 @@ metal, wood, brick, stone, plain), and `machineMaterial.js` projects a CC0 scan 
 roughness and a little metalness for metal. Painted parts keep their colour with rust and grime from the
 rust scan multiplied in. Facility parts get one material each (Mode B fades them separately).
 Next step if wanted: replace individual machine models with modelled ones; the class system stays.
+
+## D14 Real scanned models for six machines, camp props
+Poly Haven has no factory machines, but it has worn real equipment that reads as our machines:
+Peat Engine = portable generator, Drill = old drill press, Bench = tool cart, Crate = old military crate,
+Brazier = barrel stove, Cable Post = pole + crossarm + insulators assembled from the modular electricity
+poles kit. `tools/build_models.mjs` (gltf-transform, dev only) keeps the needed nodes, assembles the post,
+simplifies to 900-3900 triangles and resizes textures to 512 (assets/models/, 4.4 MB). `modelFit.js` fits a
+model to its footprint (turn the long side, uniform scale to ~92%, stand on y = 0); lamps sit just above the
+model; the brazier flame moves to the stove rim; the loose drill-bit animation is not used with the press.
+Kiln, windmill, flywheel, arm, beacon and runners keep primitive shapes with scanned materials (D13).
+Camp props (barrel, propane tank, jerrycan, tyre) lie in clumps around spawn and rarely in the wild,
+cosmetic only and hidden under buildings. Render-side random picks use well-separated hash seeds:
+`hash2` mixes its seed weakly, so neighbouring seed numbers gave correlated choices (all props were
+barrels). `hash2` itself is unchanged because worldgen and saves depend on it.

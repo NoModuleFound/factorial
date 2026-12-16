@@ -1,6 +1,6 @@
 # Progress
 
-Current step: **R7 progression audit + objectives tracker** (Phase R: realism pass, D10)
+Current step: **R7 progression audit + objectives tracker** (or more models: kiln, windmill, flywheel, beacon) (Phase R: realism pass, D10)
 Branch: `claude/3d-refactor`
 
 ## Phase A: split / modular foundation
@@ -52,12 +52,14 @@ Branch: `claude/3d-refactor`
 - [x] R4 HDRI image-based lighting, standard materials everywhere, fog fixed (D12)
 - [x] R5 scanned rocks (rock_moss_set_01/02, 13 variants, 300-1000 tris each) loaded at boot (src/render/assets.js)
 - [x] R6 buildings: scanned metal/wood/brick/stone per part class on machine and station models (D13)
+- [x] R8 real scanned models for peat engine, drill, bench, crate, brazier, cable post + camp props (D14);
+  tools/build_models.mjs, tools/preview_models.mjs, tools/scenarios/machines.mjs
 - [ ] R7 progression audit test + objectives tracker (from the earlier plan)
 
 ## How to check (headless)
 - `npm test`: sim unit tests. `node tools/bench.mjs`: sim cost per tick.
 - `SCENARIO=./scenarios/<name>.mjs node tools/screenshot.mjs [outDir]` with name = factory, ui, power, curves,
-  win, stream, stress, trees; `MOBILE=1` with touch. Screenshots go to `shots/` (not committed).
+  win, stream, stress, trees, machines; `MOBILE=1` with touch. Screenshots go to `shots/` (not committed).
 
 ## Manual checks (cannot be verified here)
 - 60 FPS on a real GPU with the stress scenario's factory (SwiftShader runs at ~2 FPS).

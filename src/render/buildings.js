@@ -4,15 +4,19 @@ import * as THREE from 'three';
 import { std } from './materials.js';
 import { buildModels, KIND_PARTS, LAMP_Y } from './models.js';
 import { InstancePool } from './instances.js';
+import { fitModel } from './modelFit.js';
 import { runnerTexture } from './textures.js';
 
 const ANIM = { arm: 'armArm', drill: 'drillBit', windmill: 'windRotor', flywheel: 'flyWheel', brazier: 'flame' };
 const LAMP_COLORS = { ok: new THREE.Color('#58e06a'), low: new THREE.Color('#f2c14e'), off: new THREE.Color('#e04a3a'), idle: new THREE.Color('#7d8790') };
 
 export class BuildingView {
-  constructor({ scene, mats, events, heightAt, facilities }) {
+  constructor({ scene, mats, events, heightAt, facilities, assets = { models: {} } }) {
     this.scene = scene; this.heightAt = heightAt; this.facilities = facilities;
     this.models = buildModels();
+    this.assetModels = assets.models || {};
+    this.fitted = new Map();      // kind -> { keys, height, parts } for kinds drawn with a loaded model
+    this.partMats = {};
     this.pools = new Map();
     this.runnerMats = {
       runner: std({ map: runnerTexture('#e0a640'), roughness: 0.7 }),
@@ -51,14 +55,39 @@ export class BuildingView {
     return out.compose(this.v.set(cx, this.state(e).y, cz), this.q, this.s);
   }
 
+  /** Loaded model for a kind fitted to its footprint (registered as pool geometries), or null. */
+  fittedModel(kind, def) {
+    if (this.fitted.has(kind)) return this.fitted.get(kind);
+    const model = this.assetModels[kind];
+    let f = null;
+    if (model && model.parts.length) {
+      const { parts, height } = fitModel(model, kind, def);
+      const keys = parts.map((p, i) => {
+        const key = `model:${kind}:${i}`;
+        this.models[key] = p.geometry;
+        this.partMats[key] = p.material;
+        return key;
+      });
+      f = { keys, height, parts };
+    }
+    this.fitted.set(kind, f);
+    return f;
+  }
+
+  /** Lamp height above the base: just over a loaded model, else the primitive model's value. */
+  lampY(e) { const f = this.fitted.get(e.kind); return f ? f.height + 0.3 : LAMP_Y[e.kind]; }
+
   add(e) {
     if (e.def.facility) { this.facilities.add(e); this.animated.set(e.id, e); return; }
     const m = this.base(e, this.m);
+    const f = e.type === 'belt' ? null : this.fittedModel(e.kind, e.def);
     if (e.type === 'belt') { this.addBelt(e, m); this.belts.set(e.id, e); }
+    else if (f) for (const k of f.keys) this.pool(k, this.partMats[k]).add(e.id, m);
     else for (const p of KIND_PARTS[e.kind] || []) this.pool(p).add(e.id, m);
-    if (ANIM[e.kind]) this.pool(ANIM[e.kind]).add(e.id, m);
+    const anim = ANIM[e.kind] && !(f && e.kind === 'drill') ? ANIM[e.kind] : null;   // the drill press has no loose bit
+    if (anim) this.pool(anim).add(e.id, m);
     if (LAMP_Y[e.kind] !== undefined) this.pool('lamp', this.lampMat, { shadows: false, colors: true }).add(e.id, m);
-    if (ANIM[e.kind] || LAMP_Y[e.kind] !== undefined) this.animated.set(e.id, e);
+    if (anim || LAMP_Y[e.kind] !== undefined) this.animated.set(e.id, e);
   }
 
   /** Straight or curved runner, chosen from the sim's input direction. */
@@ -113,6 +142,7 @@ export class BuildingView {
           break;
         }
         case 'drill': {
+          if (this.fitted.get('drill')) break;              // a loaded drill model has no loose bit
           st.spin += e.working ? dt * 6 * eff : 0;
           q.setFromAxisAngle(this.up, st.spin);
           m.compose(v.set(cx, by + (e.working ? Math.sin(st.spin * 0.7) * 0.15 - 0.2 : 0), cz), q, s);
@@ -140,7 +170,8 @@ export class BuildingView {
         case 'brazier': {
           const f = e.working ? 0.85 + 0.25 * Math.sin(this.time * 17 + e.id) : 0.001;
           q.identity();
-          m.compose(v.set(cx, by, cz), q, this.s.set(f, f * (0.9 + 0.2 * Math.sin(this.time * 11)), f));
+          const rim = this.fitted.get('brazier') ? this.fitted.get('brazier').height - 0.65 : 0;   // flame at the stove's rim
+          m.compose(v.set(cx, by + rim, cz), q, this.s.set(f, f * (0.9 + 0.2 * Math.sin(this.time * 11)), f));
           this.s.set(1, 1, 1);
           this.pools.get('flame').set(e.id, m);
           break;
@@ -157,7 +188,7 @@ export class BuildingView {
     const pool = this.pools.get('lamp');
     if (!pool) return;
     q.identity();
-    this.m.compose(this.v.set(e.x + e.w / 2, this.state(e).y + LAMP_Y[e.kind], e.y + e.h / 2), q, this.s);
+    this.m.compose(this.v.set(e.x + e.w / 2, this.state(e).y + this.lampY(e), e.y + e.h / 2), q, this.s);
     pool.set(e.id, this.m);
     pool.setColor(e.id, lampColor(e));
   }

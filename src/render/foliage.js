@@ -15,7 +15,8 @@ export function buildFoliageGeometries(theme, low = false, assets = { rocks: [] 
   const ore = ico(0.2, 0); ore.scale(1, 0.55, 1);
   const oreColors = {};
   for (const k in theme.deposits) oreColors[k] = new THREE.Color(theme.deposits[k].color).offsetHSL(0, 0.05, 0.08);
-  return { broadleaf, pine, rock, rocks: assets.rocks, ore, oreColors };
+  const props = Object.entries(assets.models || {}).filter(([k]) => k.startsWith('prop_')).map(([, m]) => m);
+  return { broadleaf, pine, rock, rocks: assets.rocks, props, ore, oreColors };
 }
 
 /** Per-tree crown colour: autumn trees range from red through orange to yellow; conifers vary a little. */
@@ -43,7 +44,7 @@ function instancedGeo(base, count) {
  */
 export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt) {
   const groups = new Map();    // "kind:variant" -> tree tiles
-  const rocks = [], ores = [];
+  const rocks = [], ores = [], junk = [];
   for (let ty = cy * size; ty < cy * size + size; ty++) for (let tx = cx * size; tx < cx * size + size; tx++) {
     const t = world.treeAt(tx, ty);
     if (t) {
@@ -54,6 +55,12 @@ export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt
     } else if (hash2(tx, ty, gen.seed + 41) < 0.012 && !gen.isWater(tx, ty) && !entityNear(world, tx, ty, 1)) {
       rocks.push({ tx, ty });
     }
+    // Junk left at the old survey camp around spawn, and a little scattered in the wild.
+    // Grouped in clumps (4x4-tile cells) so it reads as dumped junk, not an even sprinkle.
+    const near = Math.hypot(tx, ty) < 14 && Math.hypot(tx, ty) > 3.5;
+    const clump = hash2(Math.floor(tx / 4) * 7 + 3, Math.floor(ty / 4) * 13 + 5, gen.seed + 911) < (near ? 0.45 : 0.08);
+    if (!t && geos.props.length && clump && hash2(tx, ty, gen.seed + 47) < (near ? 0.16 : 0.05)
+      && !gen.isWater(tx, ty) && !gen.deposit(tx, ty) && !world.entityAt(tx, ty)) junk.push({ tx, ty });
     const d = !t && gen.deposit(tx, ty);
     if (d && hash2(tx, ty, gen.seed + 43) < 0.5 && !world.entityAt(tx, ty)) ores.push({ tx, ty, res: d.res });
   }
@@ -114,12 +121,38 @@ export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt
       group.add(rm);
     }
   }
+  if (junk.length) for (const mesh of junkMeshes(junk, geos, heightAt, addProp)) group.add(mesh);
   if (ores.length) {
     const om = oreStones(ores, geos, mats, heightAt);
     ores.forEach((o, i) => addProp(o.tx, o.ty, om, i, 0));
     group.add(om);
   }
   return { group, trees, byTile, meshes, props };
+}
+
+/** Prop models (assets.js prop_*) at real size, one InstancedMesh per prop part; hidden under buildings. */
+function junkMeshes(junk, geos, heightAt, addProp) {
+  const byProp = new Map();
+  for (const j of junk) {
+    const k = Math.floor(hash2(j.ty * 31 + 17, j.tx * 57 + 3, 977) * geos.props.length);   // uncorrelated with placement
+    if (!byProp.has(k)) byProp.set(k, []);
+    byProp.get(k).push(j);
+  }
+  const out = [], m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3();
+  for (const [k, list] of byProp) for (const part of geos.props[k].parts) {
+    const mesh = new THREE.InstancedMesh(part.geometry, part.material, list.length);
+    list.forEach((j, i) => {
+      const x = j.tx + 0.25 + hash2(j.tx, j.ty, 49) * 0.5, z = j.ty + 0.25 + hash2(j.tx, j.ty, 50) * 0.5;
+      const lying = hash2(j.tx, j.ty, 51) < 0.25;          // some barrels and cans tipped over
+      e.set(lying ? Math.PI / 2 : 0, hash2(j.tx, j.ty, 52) * 6.28, 0, 'YXZ');
+      mesh.setMatrixAt(i, m.compose(v.set(x, heightAt(x, z) + (lying ? 0.25 : 0), z), q.setFromEuler(e), one));
+      addProp(j.tx, j.ty, mesh, i, 0);
+    });
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.computeBoundingSphere();
+    out.push(mesh);
+  }
+  return out;
 }
 
 /** Low ore stones scattered over deposit tiles, tinted by resource, so patches read at a glance. */
