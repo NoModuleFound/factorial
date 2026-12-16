@@ -103,3 +103,12 @@ their licence permits it (CC0 preferred, CC-BY/MIT with credit), each listed in 
 `assets/`. Kept on purpose: no Factorio or other commercial-game assets, names or text (including
 `factorio_kb_slim/` and `ref/` images), because those are copyrighted and cannot be shipped.
 First source: Poly Haven (CC0 photo-scanned models and PBR textures).
+
+## D11 Foliage from scans via baked cards, not scanned trees
+Poly Haven's tree scans are 2-17 million triangles each (real leaf and needle geometry), far too heavy for
+hundreds of instanced trees. So `tools/bake_foliage.mjs` renders parts of them with an orthographic camera
+into transparent card textures: a side view of a fir sapling becomes a fir frond (plus a snow variant, white
+on the needles facing the camera, which face the sky once the card lies flat), and top-down patches of a
+broadleaf canopy, clipped to ragged spheres and recoloured to autumn, become a 2x2 leaf-cluster atlas.
+Our generated trees (D9) keep their shapes and costs and use these cards. Source scans stay in `.cache/`
+(not committed); only the ~1.8 MB of baked PNGs are in `assets/foliage/`.

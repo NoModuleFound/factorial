@@ -1,6 +1,6 @@
 # Progress
 
-Current step: **All phases done. Remaining items need a real device (see Manual checks).**
+Current step: **R4 HDRI sky + PBR lighting** (Phase R: realism pass, D10)
 Branch: `claude/3d-refactor`
 
 ## Phase A: split / modular foundation
@@ -43,6 +43,16 @@ Branch: `claude/3d-refactor`
 - [x] E1 realistic trees: own generator src/render/treegen.js (recursive branches + leaf/needle cards, crown
   normals, per-tree tint, lighter variant on low quality), D9. tools/scenarios/trees.mjs close-ups before/after;
   dither hole still works; streaming memory flat over laps 2-3 (356 geometries).
+
+## Phase R: realism pass (licensed outside assets, D10)
+- [x] R1 foliage cards baked from Poly Haven scans (fir_sapling needles, tree_small_02 leaves): tools/polyhaven.mjs
+  downloads into .cache/, tools/bake_foliage.mjs renders transparent cards into assets/foliage/ (shots real-*)
+- [ ] R2 scanned bark textures on generated trunks (pine_bark, bark_brown_02), standard (PBR) materials
+- [ ] R3 terrain: blended PBR ground textures (forest leaves, grass, snow, rock, mud) by biome and slope
+- [ ] R4 HDRI sky + image-based lighting, ACES tone mapping
+- [ ] R5 scanned rocks simplified to game size
+- [ ] R6 buildings: PBR metal/brick/wood textures on machine models
+- [ ] R7 progression audit test + objectives tracker (from the earlier plan)
 
 ## How to check (headless)
 - `npm test`: sim unit tests. `node tools/bench.mjs`: sim cost per tick.

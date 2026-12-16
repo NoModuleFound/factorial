@@ -118,10 +118,11 @@ export function broadleafTree(seed, low = false) {
     const size = (0.95 + rand() * 0.45) * (low ? 1.25 : 1);
     const tint = [1, 0.92 + rand() * 0.1, 0.85 + rand() * 0.15];
     const o = s.clone().addScaledVector(right, -size / 2).addScaledVector(upv, -size / 2);
+    const t = Math.floor(rand() * 4), tile = [(t % 2) * 0.5, Math.floor(t / 2) * 0.5];   // 2x2 leaf-cluster atlas
     leaves.card(o, right.multiplyScalar(size), upv.multiplyScalar(size), normal, (q) => {
-      const k = 0.55 + 0.45 * Math.min(1, q.distanceTo(c) / (R + 0.3)) * (0.75 + 0.25 * Math.min(1, (q.y - c.y + 1.5) / 2.5));
+      const k = 0.72 + 0.28 * Math.min(1, q.distanceTo(c) / (R + 0.3)) * (0.75 + 0.25 * Math.min(1, (q.y - c.y + 1.5) / 2.5));
       return [k * tint[0], k * tint[1], k * tint[2]];
-    });
+    }, [tile[0], tile[1], tile[0] + 0.5, tile[1] + 0.5]);
   }
   return { wood: wood.build(), leaves: leaves.build(), canopyY: c.y, canopyR: R * 0.9 + 0.4, height: top + 0.5 };
 }
@@ -150,9 +151,9 @@ export function pineTree(seed, low = false) {
       const side = new V().crossVectors(UP, d).normalize();
       const roll = (rand() - 0.5) * 0.4;
       side.applyAxisAngle(d, roll);
-      const W = L * 0.62 + 0.18;
+      const W = L * 0.69;                                   // frond image aspect (352 / 512)
       const normal = (q) => new V(q.x - axis.x, 0, q.z - axis.z).normalize().multiplyScalar(0.7).add(new V(0, 0.75, 0)).normalize();
-      const color = (q) => { const k = 0.5 + 0.5 * Math.min(1, Math.hypot(q.x - axis.x, q.z - axis.z) / (L + 0.1)); return [k, k, k]; };
+      const color = (q) => { const k = 0.7 + 0.3 * Math.min(1, Math.hypot(q.x - axis.x, q.z - axis.z) / (L + 0.1)); return [k, k, k]; };
       const o = axis.clone().addScaledVector(d, 0.05).addScaledVector(side, -W / 2);
       needles.card(o, d.clone().multiplyScalar(L), side.clone().multiplyScalar(W), normal, color);
       if (low) continue;

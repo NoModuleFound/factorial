@@ -1,6 +1,15 @@
 // Shared materials. Created once per renderer and disposed together.
 import * as THREE from 'three';
-import { leafSprayTexture, needleTexture, barkTexture } from './textures.js';
+import { barkTexture } from './textures.js';
+
+const loader = new THREE.TextureLoader();
+/** Baked foliage card (tools/bake_foliage.mjs, from CC0 Poly Haven scans). */
+function cardMap(name) {
+  const t = loader.load('assets/foliage/' + name);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
 
 export class Materials {
   constructor(theme) {
@@ -10,9 +19,11 @@ export class Materials {
     this.terrain = new THREE.MeshLambertMaterial({ vertexColors: true });
     this.water = new THREE.MeshLambertMaterial({ color: p.water, transparent: true, opacity: 0.82 });
     const card = (map) => crownNormals(new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, side: THREE.DoubleSide, vertexColors: true }));
-    this.leafAutumn = card(leafSprayTexture(7, [p.leafA, p.leafB, p.leafC, '#f0b54a']));
-    this.leafPine = card(needleTexture(3, false));
-    this.leafPineSnow = card(needleTexture(3, true));
+    this.leafAutumn = card(cardMap('autumn_leaves.png'));
+    this.leafPine = card(cardMap('fir_frond.png'));
+    this.leafPineSnow = card(cardMap('fir_frond_snow.png'));
+    // The bakes already carry their own shading: lift them so in-game light does not darken them twice.
+    this.leafAutumn.color.setScalar(1.35); this.leafPine.color.setScalar(1.2); this.leafPineSnow.color.setScalar(1.3);
     this.trunk = new THREE.MeshLambertMaterial({ map: barkTexture(5), vertexColors: true });
     this.rock = new THREE.MeshLambertMaterial({ color: p.rock, flatShading: true });
     this.ore = new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true });   // tinted per instance

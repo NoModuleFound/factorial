@@ -20,10 +20,11 @@ export function buildFoliageGeometries(theme, low = false) {
 
 /** Per-tree crown colour: autumn trees range from red through orange to yellow; conifers vary a little. */
 function crownTint(kind, a, b, out) {
+  if (kind === 'pineSnow') return out.setRGB(0.95 + a * 0.08, 0.97 + a * 0.06, 1.0);
   if (kind !== 'broadleaf') return out.setRGB(0.85 + a * 0.25, 0.9 + a * 0.2, 0.85 + b * 0.2);
-  if (a < 0.3) return out.setRGB(1.0, 0.5 + b * 0.12, 0.45);        // red
-  if (a < 0.75) return out.setRGB(1.0, 0.92 + b * 0.1, 0.9);        // orange (as painted)
-  return out.setRGB(1.05, 1.3, 0.9 + b * 0.3);                      // yellow-gold
+  if (a < 0.3) return out.setRGB(1.0, 0.72 + b * 0.1, 0.66);       // redder
+  if (a < 0.75) return out.setRGB(1.0, 0.95 + b * 0.1, 0.92);       // as baked
+  return out.setRGB(1.05, 1.15, 0.85 + b * 0.2);                     // more golden
 }
 
 /** New geometry sharing vertex data with `base`, plus its own aFade instance attribute. */
