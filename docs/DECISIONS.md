@@ -76,3 +76,22 @@ of their tiles, on top of the ground tint. They are cosmetic and built from the 
 so they stay after a patch is mined out. They are low enough (about 0.11 m) to sit under runner tops.
 Reason: patches read at a glance from the high camera at little cost. Also fixed: chunk unload must not
 clear attributes of fully shared geometries (rocks, ore stones), only of meshes that own `aFade`.
+
+## D9 Generated trees instead of hand-placed cards
+User feedback: the trees looked bad (7 huge leaf cards around a stick; pines as faceted cones with
+white snow caps). I looked online for a model. The best fit is ez-tree (D. Greenheck, MIT), a procedural
+tree generator for three.js. Its npm build is 4 MB with embedded photo bark/leaf textures, and the
+project rules ask for original procedural art. So I did not vendor it. Instead `src/render/treegen.js`
+is our own generator that uses the same approach:
+- broadleaf: trunk -> 6 limbs -> 4 twigs each, gnarled and tapered tubes with a bark texture, and
+  about 110 leaf-spray cards (1 to 1.4 m, small leaves painted on a canvas) on the outer twigs;
+- pine: straight trunk with 11 whorls of drooping needle fronds (a flat card plus a crossed card) and a
+  leader; snowy pines use a needle texture with snow on the upper needles;
+- leaf normals point away from the crown centre (and the double-sided flip is removed) so a crown is
+  lit as a volume; vertex colours darken the inside of the crown;
+- 2 variants per species are built at start; each tree also gets random rotation, height and crown tint
+  (red / orange / gold for autumn trees).
+Cost: about 940 triangles per broadleaf and 310 per pine (low quality: 550 and 158, with fewer limbs, whorls
+and no crossed fronds). That is 118k vs 50k triangles in the close forest view, and 544k vs 123k in the
+zoomed-out stress view. Per chunk there are 2 draw calls per species variant present (74 calls in the stress
+view). Steady-state frame CPU stays ~1.5 ms + ~3 ms render submit; real-GPU FPS still needs a manual check.

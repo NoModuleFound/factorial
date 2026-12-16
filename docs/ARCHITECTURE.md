@@ -70,7 +70,7 @@ src/sim/              PURE: game.js (composition + tick order + save JSON), worl
                       machines.js, arms.js, power.js, climate.js (time, frost M1, wind M2), research.js,
                       inventory.js, player.js (inventory, hand crafting, hand mining)
 src/render/           view.js (composes all render modules), renderer.js, camera.js (high-angle rig, picking),
-                      sky.js, terrain.js, chunks.js (streams chunks), foliage.js (instanced trees + aFade),
+                      sky.js, terrain.js, chunks.js (streams chunks), foliage.js (instanced trees + aFade), treegen.js (tree shapes),
                       models.js, geom.js, textures.js, materials.js, instances.js (growable InstancedMesh pool),
                       buildings.js (instanced buildings, animation, status lamps), beltItems.js (one InstancedMesh
                       for all items), facility.js (enterable Field Station parts), ghost.js, wires.js, snow.js,

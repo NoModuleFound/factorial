@@ -39,10 +39,15 @@ Branch: `claude/3d-refactor`
 - [x] D2 perf pass: sim 0.23 ms/tick at 500 machines + 2000 items (tools/bench.mjs); 29 draw calls in a typical view; render stress (tools/scenarios/stress.mjs: 285 machines, 727 runners, 2000 items) = 52 draw calls, 123k triangles, ~1 ms CPU per frame + ~3 ms render submit on SwiftShader; GPU 60 FPS needs manual check
 - [x] D3 polish + docs: chunk buffer leak fixed (D7; tools/scenarios/stream.mjs: 232 geometries after 1 and 2 laps); runner curves drawn as quarter arcs both ways (tools/scenarios/curves.mjs, shots 16-17); win path verified (tools/scenarios/win.mjs, shot 18), game saved on win; touch emulated (MOBILE=1 touch.mjs) and phone layout fixed (hotbar bottom-centre, menu button clear of minimap, panels above touch buttons); ore stones on deposits (D8); rocks and ore stones hide under new buildings
 
+## After Phase D
+- [x] E1 realistic trees: own generator src/render/treegen.js (recursive branches + leaf/needle cards, crown
+  normals, per-tree tint, lighter variant on low quality), D9. tools/scenarios/trees.mjs close-ups before/after;
+  dither hole still works; streaming memory flat over laps 2-3 (356 geometries).
+
 ## How to check (headless)
 - `npm test`: sim unit tests. `node tools/bench.mjs`: sim cost per tick.
 - `SCENARIO=./scenarios/<name>.mjs node tools/screenshot.mjs [outDir]` with name = factory, ui, power, curves,
-  win, stream, stress; `MOBILE=1` with touch. Screenshots go to `shots/` (not committed).
+  win, stream, stress, trees; `MOBILE=1` with touch. Screenshots go to `shots/` (not committed).
 
 ## Manual checks (cannot be verified here)
 - 60 FPS on a real GPU with the stress scenario's factory (SwiftShader runs at ~2 FPS).

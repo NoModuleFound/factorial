@@ -6,7 +6,7 @@ station on a mountain ridge as autumn turns to winter. The old radio tower is de
 from what the ridge gives you (bog iron, tinstone, fieldstone, peat, timber) and assemble a **Signal
 Beacon** to call for rescue before deep winter makes the machines seize up.
 
-Look: stylized low-poly, big leaf-card foliage, chunky rocks, warm autumn palette on the lower slopes and
+Look: stylized low-poly, generated trees (gnarled branches, small-leaf spray cards, drooping needle fronds; see DECISIONS D9), chunky rocks, warm autumn palette on the lower slopes and
 a snow biome higher up, soft shadows, light fog, high-angle camera. All art is procedural geometry and
 colour made for this project.
 
