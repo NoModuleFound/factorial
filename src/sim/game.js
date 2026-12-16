@@ -9,6 +9,7 @@ import { PlayerState } from './player.js';
 import { updateMachines } from './machines.js';
 import { updateArms } from './arms.js';
 import { createEntity, entityLoad, entityToJSON } from './entities.js';
+import { Objectives } from './objectives.js';
 import { key, keyX, keyY } from './grid.js';
 
 export const SAVE_VERSION = 1;
@@ -26,6 +27,7 @@ export class Game {
     this.power = new PowerSystem(this.world);
     this.world.onTopology.push(() => { this.belts.dirty = true; this.power.dirty = true; });
     this.player = new PlayerState(data);
+    this.objectives = new Objectives(data.objectives || [], events);
     this.frostClock = 0;
     this.tickCount = 0;
   }
@@ -41,7 +43,9 @@ export class Game {
     updateMachines(this.world, dt);
     updateArms(this.world, dt);
     this.belts.update(dt);
-    this.player.update(dt, this.events);
+    const crafted = this.player.update(dt, this.events);
+    if (crafted) { const out = this.data.recipes[crafted].out; for (const k in out) this.world.count(k, out[k]); }
+    this.objectives.update(dt, this);
   }
 
   /** Temperature at a tile including heat sources (M1). */
@@ -64,6 +68,7 @@ export class Game {
       depleted: [...w.depleted].map(([k, v]) => [keyX(k), keyY(k), v]),
       felled: [...w.felled].map((k) => [keyX(k), keyY(k)]),
       beacon: w.beacon, research: this.research.toJSON(), player: this.player.toJSON(),
+      stats: w.stats, objectives: this.objectives.toJSON(),
     };
   }
 
@@ -83,6 +88,8 @@ export class Game {
       w.addEntity(e);
     }
     g.player.load(o.player);
+    if (o.stats) Object.assign(w.stats, o.stats, { produced: { ...(o.stats.produced || {}) } });
+    g.objectives.load(o.objectives);     // older saves without objectives start from the first goal
     g.updateFrost();
     return g;
   }

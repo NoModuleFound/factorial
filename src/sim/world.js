@@ -13,7 +13,7 @@ export class World {
     this.depleted = new Map();       // tile key -> remaining amount (only touched tiles)
     this.felled = new Set();         // tile keys of removed trees
     this.beacon = { charge: 0, goal: 150, done: false };
-    this.stats = { crafted: 0, mined: 0 };
+    this.stats = { crafted: 0, mined: 0, produced: {} };   // produced: item -> count (mined, smelted, crafted)
     this.onTopology = [];            // callbacks: belts/power rebuild
   }
 
@@ -93,12 +93,16 @@ export class World {
     return null;
   }
 
+  /** Add to the production counters (objectives read them). */
+  count(item, n) { this.stats.produced[item] = (this.stats.produced[item] || 0) + n; }
+
   /** Remove one unit from a deposit tile and return the resource name. */
   mineDeposit(t) {
     const d = this.depositAt(t.x, t.y);
     if (!d) return null;
     this.depleted.set(key(t.x, t.y), d.amount - 1);
     this.stats.mined++;
+    this.count(d.res, 1);
     if (d.amount - 1 <= 0) this.events.emit('deposit:empty', t);
     return d.res;
   }

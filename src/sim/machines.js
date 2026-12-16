@@ -50,7 +50,7 @@ function crafter(world, e, dt, eff) {
   e.working = eff > 0;
   e.progress += (dt * e.def.speed * eff) / r.time;
   if (e.progress >= 1) {
-    for (const k in r.out) e.output[k] = (e.output[k] || 0) + r.out[k];
+    for (const k in r.out) { e.output[k] = (e.output[k] || 0) + r.out[k]; world.count(k, r.out[k]); }
     e.progress = 0;
     world.stats.crafted++;
   }

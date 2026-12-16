@@ -68,7 +68,7 @@ src/core/             config.js (frozen constants), events.js (EventBus), loop.j
 src/sim/              PURE: game.js (composition + tick order + save JSON), world.js (entities, grid, deposits,
                       trees, placement), worldgen.js, grid.js, entities.js, belts.js, ports.js (item exchange),
                       machines.js, arms.js, power.js, climate.js (time, frost M1, wind M2), research.js,
-                      inventory.js, player.js (inventory, hand crafting, hand mining)
+                      inventory.js, player.js (inventory, hand crafting, hand mining), objectives.js (goals)
 src/render/           view.js (composes all render modules), renderer.js, camera.js (high-angle rig, picking),
                       sky.js, terrain.js, chunks.js (streams chunks), foliage.js (instanced trees + aFade), treegen.js (tree shapes),
                       models.js, geom.js, textures.js, materials.js, instances.js (growable InstancedMesh pool),
@@ -78,10 +78,10 @@ src/render/           view.js (composes all render modules), renderer.js, camera
 src/player/           controller.js (movement), collision.js (buildings, facility walls, trunks, water),
                       interaction.js (build / mine / remove / open), model.js, joystick.js
 src/ui/               hud.js, hotbar.js, panel.js (host), inventoryPanel.js, machinePanel.js, researchPanel.js,
-                      minimap.js, tooltip.js, menu.js, debugPanel.js, touch.js, dom.js
-src/data/             items, recipes, machines, tech, theme (.json)
+                      minimap.js, tooltip.js, menu.js, debugPanel.js, touch.js, dom.js, objectives.js (goal panel)
+src/data/             items, recipes, machines, tech, theme, objectives (.json)
 tools/                build_wiki_index.py, extract_kb_numbers.py, bench.mjs, screenshot.mjs, scenarios/*.mjs
-tests/                node --test suites (belts, power, recipes, arms + save + research)
+tests/                node --test suites (belts, power, recipes, arms + save + research, objectives, progression)
 ```
 
 ## 3. Data flow

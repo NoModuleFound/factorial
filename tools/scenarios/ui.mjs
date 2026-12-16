@@ -4,7 +4,7 @@ export default async function (page, out) {
   const count = () => page.evaluate(() => window.__crw.game.world.entities.size);
   // Walk with WASD.
   const p0 = await page.evaluate(() => ({ x: window.__crw.game.player.x, y: window.__crw.game.player.y }));
-  await page.keyboard.down('KeyD'); await page.waitForTimeout(1500); await page.keyboard.up('KeyD');
+  await page.keyboard.down('KeyD'); await page.waitForTimeout(6000); await page.keyboard.up('KeyD');   // long hold: headless renders <1 FPS
   const p1 = await page.evaluate(() => ({ x: window.__crw.game.player.x, y: window.__crw.game.player.y }));
   log('walk', { from: p0, to: p1, moved: p1.x - p0.x > 0.5 });
   // Select runner (slot 1) and click on the ground near the player.
@@ -41,7 +41,7 @@ export default async function (page, out) {
   await page.click('[data-a="save"]'); await page.waitForTimeout(500);
   log('saved', await page.evaluate(() => !!localStorage.getItem('crw-save-v1')));
   await page.screenshot({ path: `${out}/10-pause.png` });
-  await page.click('[data-a="resume"]');
+  await page.evaluate(() => document.querySelector('[data-a="resume"]').click());   // in-page click: the page is busy at <1 FPS
   // Debug panel + dither toggles.
   await page.keyboard.press('Backquote'); await page.keyboard.press('KeyP'); await page.waitForTimeout(600);
   const info = await page.evaluate(() => window.__crw.session.view.renderer.gl.info.render);

@@ -8,6 +8,7 @@ import { machinePanel } from '../ui/machinePanel.js';
 import { researchPanel } from '../ui/researchPanel.js';
 import { Minimap } from '../ui/minimap.js';
 import { DebugPanel } from '../ui/debugPanel.js';
+import { ObjectivePanel } from '../ui/objectives.js';
 
 export class Session {
   constructor({ game, renderer, input, events, config, settings, audio, hud, panels, saves, assets }) {
@@ -18,6 +19,7 @@ export class Session {
     this.hotbar = new Hotbar(this.ix);
     this.minimap = new Minimap(game);
     this.debug = new DebugPanel(this.view.dither);
+    this.goals = new ObjectivePanel(game, events, hud, audio);
     this.autosave = 0;
     this.fps = { t: 0, n: 0, v: 0 };
     this.unsubs = [
@@ -59,6 +61,7 @@ export class Session {
     this.hotbar.update(g);
     this.panels.update(dt);
     this.minimap.update(dt);
+    this.goals.update();
     this.audio.update(g.climate.wind);
     this.debug.update(`trees active ${v.dither.activeTrees.size}, facilities ${v.dither.facilities.size}`);
     this.autosave += dt;
@@ -67,6 +70,7 @@ export class Session {
 
   dispose() {
     this.unsubs.forEach((u) => u());
+    this.goals.dispose();
     this.panels.close();
     this.view.dispose();
   }

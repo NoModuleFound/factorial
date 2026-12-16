@@ -57,22 +57,25 @@ export class PlayerState {
     this.mining.t += dt;
     if (this.mining.t >= this.mining.total) {
       this.mining.t = 0;
-      if (tree) { world.fellTree(x, y); this.inv.add('timber', 4); this.mining = null; }
+      if (tree) { world.fellTree(x, y); this.inv.add('timber', 4); world.count('timber', 4); this.mining = null; }
       else { const res = world.mineDeposit({ x, y }); if (res) this.inv.add(res, 1); }
     }
     return true;
   }
 
+  /** Advance hand crafting; returns the recipe key when a craft finishes this tick. */
   update(dt, events) {
     const q = this.queue[0];
-    if (!q) return;
+    if (!q) return null;
     q.left -= dt;
     if (q.left <= 0) {
       this.queue.shift();
       const r = this.data.recipes[q.recipe];
       for (const k in r.out) this.inv.add(k, r.out[k]);
       events.emit('craft:done', q.recipe);
+      return q.recipe;
     }
+    return null;
   }
 
   toJSON() { return { x: this.x, y: this.y, inv: this.inv.toJSON(), queue: this.queue, hotbar: this.hotbar }; }

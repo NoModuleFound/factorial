@@ -76,3 +76,11 @@ gives timber, so clearing land is a choice, not a chore.
 1. Hand Tools (start) 2. Arms 3. Tin Working 4. Kilnworks (brick) 5. Windmills 6. Flywheels
 7. Bench Assembly 8. Fast Runners 9. Insulation (M1) 10. Signal Beacon (M3).
 See `src/data/tech.json` for costs and prerequisites.
+
+## Objectives (onboarding to the win)
+17 goals in `src/data/objectives.json`, shown one at a time at the top left with a hint and, for counted
+goals, a progress bar: start the Peat Engine, power a machine, mine 10 bog ore, smelt 10 iron and 10 tin
+bars, set up the Field Station, write 5 journals, research Arms, automate 50 iron bars, research Tin
+Working, make 10 relays, light a Brazier, put up a wind pump, build a Bench, research the Signal Beacon,
+raise it, charge it. Goals already met are skipped at once. "Produced" counts everything mined, smelted
+or crafted (by machines or by hand) since the start of the game.

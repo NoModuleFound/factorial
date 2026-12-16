@@ -1,6 +1,6 @@
 # Progress
 
-Current step: **R7 progression audit + objectives tracker** (Phase R: realism pass, D10)
+Current step: **Phase R done; next: playtest feedback (GPU FPS, feel, balance)** (Phase R: realism pass, D10)
 Branch: `claude/3d-refactor`
 
 ## Phase A: split / modular foundation
@@ -55,12 +55,12 @@ Branch: `claude/3d-refactor`
 - [x] R8 real scanned models for peat engine, drill, bench, crate, brazier, cable post + camp props (D14);
   tools/build_models.mjs, tools/preview_models.mjs, tools/scenarios/machines.mjs
 - [x] R9 detailed models for kiln, wind pump, flywheel, arm, beacon mast (+ scanned cabinet/searchlight) (D15)
-- [ ] R7 progression audit test + objectives tracker (from the earlier plan)
+- [x] R7 progression audit (tests/progression.test.js) + objectives tracker (17 goals, HUD panel, saved) (D16)
 
 ## How to check (headless)
 - `npm test`: sim unit tests. `node tools/bench.mjs`: sim cost per tick.
 - `SCENARIO=./scenarios/<name>.mjs node tools/screenshot.mjs [outDir]` with name = factory, ui, power, curves,
-  win, stream, stress, trees, machines; `MOBILE=1` with touch. Screenshots go to `shots/` (not committed).
+  win, stream, stress, trees, machines, goals; `MOBILE=1` with touch. Screenshots go to `shots/` (not committed).
 
 ## Manual checks (cannot be verified here)
 - 60 FPS on a real GPU with the stress scenario's factory (SwiftShader runs at ~2 FPS).

@@ -7,7 +7,7 @@ import { nullBus } from '../src/core/events.js';
 const dir = new URL('../src/data/', import.meta.url);
 export function loadData() {
   const read = (n) => JSON.parse(readFileSync(new URL(n + '.json', dir), 'utf8'));
-  return { items: read('items'), recipes: read('recipes'), machines: read('machines'), tech: read('tech'), theme: read('theme') };
+  return { items: read('items'), recipes: read('recipes'), machines: read('machines'), tech: read('tech'), theme: read('theme'), objectives: read('objectives') };
 }
 
 export function makeGame(seed = 1234, events = nullBus) {

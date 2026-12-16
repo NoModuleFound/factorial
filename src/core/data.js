@@ -1,6 +1,6 @@
 // Loads src/data/*.json in the browser (fetch). Node tests read the same files with fs.
 
-const FILES = ['items', 'recipes', 'machines', 'tech', 'theme'];
+const FILES = ['items', 'recipes', 'machines', 'tech', 'theme', 'objectives'];
 
 export async function loadData(base = './src/data/') {
   const entries = await Promise.all(FILES.map(async (f) => {

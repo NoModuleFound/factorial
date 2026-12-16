@@ -158,3 +158,15 @@ with a claw ending where the held item is drawn; a red/white lattice radio mast 
 antenna. The beacon also gets scanned extras (EXTRAS in buildings.js): an electrical cabinet at its foot
 and a searchlight on the platform. Pivots of animated parts are unchanged (windRotor about x at the hub,
 flyWheel about z at 0.95 m, armArm about y at the base).
+
+## D16 Objectives and production counters
+Goal checks live in the sim (`src/sim/objectives.js`, pure, saved as an index) so they are testable and
+cannot drift from the rules; the UI only displays them. Condition types: place (kind, optionally fuelled /
+working / powered), powered (any consumer has power), produced (item count), research (tech), beacon
+(charge). `world.stats.produced` counts deposit mining, machine outputs, hand crafts and felled timber.
+Older saves load with goal 1 and zero counters; goals already met complete within half a second.
+The progression audit (tests/progression.test.js) checks that every tech is reachable, every recipe gets
+unlocked, every item and machine can be made from raw resources, each deposit kind lies within 25 tiles
+of spawn and 30+ trees within 30 tiles (5 seeds). It also reports the raw cost of the whole game:
+about 2100 raw units (bog ore 1180, tinstone 760, fieldstone 160) for all research, the beacon and 150
+charges. That is roughly 10-20 minutes of mining with 4-8 drills.
