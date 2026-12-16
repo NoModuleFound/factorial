@@ -125,3 +125,12 @@ Our generated trees (D9) keep their shapes and costs and use these cards. Source
   blended in a world-aligned tangent frame. Diffuse 1k, normals resized to 512 (2.1 MB in total).
 - Pines draw only the lower 60% of the trunk and wider fronds: a full trunk showed through the fronds
   as a pole from the high camera.
+
+## D13 Scanned materials on the low-poly machines
+The machine and Field Station models keep their shapes (built from primitives) but no longer look like
+flat colour. `geom.part` tags every primitive with a surface class from its base colour (`aMat`: painted
+metal, wood, brick, stone, plain), and `machineMaterial.js` projects a CC0 scan per class in model space
+(one axis per face, picked from the model-space normal; the models have no UVs), with its normal map,
+roughness and a little metalness for metal. Painted parts keep their colour with rust and grime from the
+rust scan multiplied in. Facility parts get one material each (Mode B fades them separately).
+Next step if wanted: replace individual machine models with modelled ones; the class system stays.

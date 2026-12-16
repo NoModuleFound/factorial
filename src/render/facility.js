@@ -2,6 +2,7 @@
 // Parts are tagged roof / wallNear / always for OcclusionDither Mode B. Not instanced (few exist).
 import * as THREE from 'three';
 import { part, merge, box, cyl } from './geom.js';
+import { machineMaterial } from './machineMaterial.js';
 import { facilityWalls } from '../player/collision.js';
 
 const WALL_H = 2.9, WALL_T = 0.22;
@@ -19,7 +20,7 @@ export class FacilityView {
     group.position.set(0, y, 0);
     const parts = [];
     const mk = (geo, tag) => {
-      const mesh = new THREE.Mesh(geo, this.mats.vertexFlat.clone());
+      const mesh = new THREE.Mesh(geo, machineMaterial());       // own material: Mode B fades parts separately
       mesh.castShadow = true; mesh.receiveShadow = true;
       mesh.userData.part = tag;
       group.add(mesh); parts.push({ mesh, tag });

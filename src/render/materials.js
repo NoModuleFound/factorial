@@ -1,6 +1,7 @@
 // Shared materials. Created once per renderer and disposed together.
 import * as THREE from 'three';
 import { createTerrainMaterial } from './terrainMaterial.js';
+import { machineMaterial } from './machineMaterial.js';
 
 const loader = new THREE.TextureLoader();
 /** Tiling scanned texture (bark), colour or normal map. */
@@ -29,7 +30,7 @@ export class Materials {
   constructor(theme) {
     const p = theme.palette;
     this.vertex = std({ vertexColors: true });
-    this.vertexFlat = std({ vertexColors: true, flatShading: true, roughness: 0.75 });
+    this.vertexFlat = machineMaterial();
     this.terrain = createTerrainMaterial();
     this.water = std({ color: p.water, transparent: true, opacity: 0.85, roughness: 0.12 });
     const card = (map) => crownNormals(std({ map, alphaTest: 0.5, side: THREE.DoubleSide, vertexColors: true, roughness: 0.8 }));

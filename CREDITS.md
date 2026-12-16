@@ -16,3 +16,4 @@ Third-party assets used by Cold Ridge Works. Each entry: asset, author, source, 
 | Rock Moss Set 01 / 02 (`assets/rocks/`, simplified with gltf-transform, textures 512) | Kless Gyzen | https://polyhaven.com/a/rock_moss_set_01, https://polyhaven.com/a/rock_moss_set_02 | CC0 |
 | Pine Bark texture (`assets/bark/pine_bark_*`) | Dimitrios Savva | https://polyhaven.com/a/pine_bark | CC0 |
 | Bark Brown 02 texture (`assets/bark/bark_brown_02_*`) | Rob Tuytel | https://polyhaven.com/a/bark_brown_02 | CC0 |
+| Rust Coarse 01, Planks Brown 10, Castle Brick 02 Red, Castle Wall Slates (`assets/materials/`, 512) | Dimitrios Savva, Rico Cilliers, Rob Tuytel | https://polyhaven.com/a/rust_coarse_01, https://polyhaven.com/a/planks_brown_10, https://polyhaven.com/a/castle_brick_02_red, https://polyhaven.com/a/castle_wall_slates | CC0 |

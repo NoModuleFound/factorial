@@ -1,6 +1,6 @@
 # Progress
 
-Current step: **R6 buildings: scanned materials on machine models** (Phase R: realism pass, D10)
+Current step: **R7 progression audit + objectives tracker** (Phase R: realism pass, D10)
 Branch: `claude/3d-refactor`
 
 ## Phase A: split / modular foundation
@@ -51,7 +51,7 @@ Branch: `claude/3d-refactor`
 - [x] R3 terrain: blended PBR ground textures (grass, forest leaves, rock, snow) by trees, slope and biome (D12)
 - [x] R4 HDRI image-based lighting, standard materials everywhere, fog fixed (D12)
 - [x] R5 scanned rocks (rock_moss_set_01/02, 13 variants, 300-1000 tris each) loaded at boot (src/render/assets.js)
-- [ ] R6 buildings: PBR metal/brick/wood textures on machine models
+- [x] R6 buildings: scanned metal/wood/brick/stone per part class on machine and station models (D13)
 - [ ] R7 progression audit test + objectives tracker (from the earlier plan)
 
 ## How to check (headless)
