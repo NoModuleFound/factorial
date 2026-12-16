@@ -1,6 +1,6 @@
 # Progress
 
-Current step: **R7 progression audit + objectives tracker** (or more models: kiln, windmill, flywheel, beacon) (Phase R: realism pass, D10)
+Current step: **R7 progression audit + objectives tracker** (Phase R: realism pass, D10)
 Branch: `claude/3d-refactor`
 
 ## Phase A: split / modular foundation
@@ -54,6 +54,7 @@ Branch: `claude/3d-refactor`
 - [x] R6 buildings: scanned metal/wood/brick/stone per part class on machine and station models (D13)
 - [x] R8 real scanned models for peat engine, drill, bench, crate, brazier, cable post + camp props (D14);
   tools/build_models.mjs, tools/preview_models.mjs, tools/scenarios/machines.mjs
+- [x] R9 detailed models for kiln, wind pump, flywheel, arm, beacon mast (+ scanned cabinet/searchlight) (D15)
 - [ ] R7 progression audit test + objectives tracker (from the earlier plan)
 
 ## How to check (headless)

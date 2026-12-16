@@ -28,6 +28,10 @@ export default async function (page, out) {
   await page.evaluate((s) => { const p = window.__crw.game.player; p.x = s[0] + 26; }, r.spot);
   await page.waitForTimeout(4000);
   await page.screenshot({ path: `${out}/23-machines-b.png` });
+  // Wider view, player south of the tall machines so wind pump rotor and mast top are in frame.
+  await page.evaluate((s) => { const p = window.__crw.game.player; p.x = s[0] + 22; p.y = s[1] + 9; window.__crw.session.view.rig.targetDist = 30; }, r.spot);
+  await page.waitForTimeout(5000);
+  await page.screenshot({ path: `${out}/25-machines-wide.png` });
   await page.evaluate(() => { const p = window.__crw.game.player; p.x = 2; p.y = 4; window.__crw.session.view.rig.targetDist = 20; });
   await page.waitForTimeout(4000);
   await page.screenshot({ path: `${out}/24-camp.png` });

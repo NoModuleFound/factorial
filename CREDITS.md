@@ -24,3 +24,5 @@ Third-party assets used by Cold Ridge Works. Each entry: asset, author, source, 
 | Tool Cart (Bench, `assets/models/bench.glb`) | Savva Zakharov | https://polyhaven.com/a/tool_cart | CC0 |
 | Modular Electricity Poles (Cable Post, assembled from pole, crossarm and insulators) | James Ray Cock | https://polyhaven.com/a/modular_electricity_poles | CC0 |
 | Barrel_01, Propane Tank, Metal Jerrycan Green, Old Tyre (camp props, `assets/models/prop_*.glb`) | Jorge Camacho, Slinc, Ulan Cabanilla, MP | https://polyhaven.com/a/Barrel_01, https://polyhaven.com/a/propane_tank, https://polyhaven.com/a/metal_jerrycan_green, https://polyhaven.com/a/old_tyre | CC0 |
+| Portable Searchlight (beacon lamp, `assets/models/part_searchlight.glb`) | Elijah Cragg | https://polyhaven.com/a/portable_searchlight | CC0 |
+| Utility Box 01 (beacon equipment cabinet, `assets/models/part_cabinet.glb`) | James Ray Cock | https://polyhaven.com/a/utility_box_01 | CC0 |

@@ -9,7 +9,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const ROCK_SETS = ['assets/rocks/rock_moss_set_01.glb', 'assets/rocks/rock_moss_set_02.glb'];
 export const MODEL_NAMES = ['peat_engine', 'crate', 'brazier', 'drill', 'bench', 'post',
-  'prop_barrel', 'prop_propane', 'prop_jerrycan', 'prop_tyre'];
+  'prop_barrel', 'prop_propane', 'prop_jerrycan', 'prop_tyre', 'part_searchlight', 'part_cabinet'];
 
 async function loadModels(loader) {
   const models = {};

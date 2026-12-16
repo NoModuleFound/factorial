@@ -7,6 +7,11 @@ import { InstancePool } from './instances.js';
 import { fitModel } from './modelFit.js';
 import { runnerTexture } from './textures.js';
 
+// Scanned parts added to a primitive model, in building-local space (height = target height in metres).
+const EXTRAS = {
+  beacon: [{ asset: 'part_cabinet', at: [1.0, 0.3, 0.8], height: 1.5, ry: -Math.PI / 2 },
+    { asset: 'part_searchlight', at: [0.05, 8.16, 0], height: 0.6, ry: 0 }],
+};
 const ANIM = { arm: 'armArm', drill: 'drillBit', windmill: 'windRotor', flywheel: 'flyWheel', brazier: 'flame' };
 const LAMP_COLORS = { ok: new THREE.Color('#58e06a'), low: new THREE.Color('#f2c14e'), off: new THREE.Color('#e04a3a'), idle: new THREE.Color('#7d8790') };
 
@@ -74,6 +79,32 @@ export class BuildingView {
     return f;
   }
 
+  /** Pool keys of the scanned extras for a kind (built once). */
+  extrasFor(kind) {
+    if (this.extraKeys?.has(kind)) return this.extraKeys.get(kind);
+    this.extraKeys ??= new Map();
+    const keys = [];
+    (EXTRAS[kind] || []).forEach((x, i) => {
+      const model = this.assetModels[x.asset];
+      if (!model) return;
+      const box = new THREE.Box3();
+      for (const p of model.parts) box.union(p.geometry.boundingBox);
+      const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()), k = x.height / size.y;
+      const mat = new THREE.Matrix4().makeTranslation(...x.at)
+        .multiply(new THREE.Matrix4().makeRotationY(x.ry))
+        .multiply(new THREE.Matrix4().makeScale(k, k, k))
+        .multiply(new THREE.Matrix4().makeTranslation(-c.x, -box.min.y, -c.z));
+      model.parts.forEach((p, j) => {
+        const key = `extra:${kind}:${i}:${j}`;
+        this.models[key] = p.geometry.clone().applyMatrix4(mat);
+        this.partMats[key] = p.material;
+        keys.push(key);
+      });
+    });
+    this.extraKeys.set(kind, keys);
+    return keys;
+  }
+
   /** Lamp height above the base: just over a loaded model, else the primitive model's value. */
   lampY(e) { const f = this.fitted.get(e.kind); return f ? f.height + 0.3 : LAMP_Y[e.kind]; }
 
@@ -84,6 +115,7 @@ export class BuildingView {
     if (e.type === 'belt') { this.addBelt(e, m); this.belts.set(e.id, e); }
     else if (f) for (const k of f.keys) this.pool(k, this.partMats[k]).add(e.id, m);
     else for (const p of KIND_PARTS[e.kind] || []) this.pool(p).add(e.id, m);
+    if (!f) for (const k of this.extrasFor(e.kind)) this.pool(k, this.partMats[k]).add(e.id, m);
     const anim = ANIM[e.kind] && !(f && e.kind === 'drill') ? ANIM[e.kind] : null;   // the drill press has no loose bit
     if (anim) this.pool(anim).add(e.id, m);
     if (LAMP_Y[e.kind] !== undefined) this.pool('lamp', this.lampMat, { shadows: false, colors: true }).add(e.id, m);

@@ -2,6 +2,7 @@
 // origin, size[0] along +x (the facing direction for dir 0), size[1] along +z, ground at y = 0.
 import { part, merge, box, cyl, cone } from './geom.js';
 import * as THREE from 'three';
+import { buildMachineModels, MACHINE_LAMP_Y } from './machineModels.js';
 
 const STONE = '#8f8a80', DARK = '#3a3532', WOOD = '#8a6236', METAL = '#6e7378', BRASS = '#c79a3c', BRICK = '#9a5a3c';
 
@@ -24,11 +25,6 @@ export function buildModels() {
       part(curveGeo(turn, 0.1, 0.9, 0.08), METAL),
     ]);
   }
-  M.armBase = merge([part(cyl(0.3, 0.36, 0.25, 8), DARK, { y: 0.12 }), part(cyl(0.08, 0.08, 0.5, 6), BRASS, { y: 0.45 })]);
-  M.armArm = merge([   // pivot at origin, pointing +x, lifted
-    part(box(0.95, 0.09, 0.09), BRASS, { x: 0.42, y: 0.7 }),
-    part(box(0.12, 0.2, 0.2), DARK, { x: 0.9, y: 0.62 }),
-  ]);
   M.drill = merge([
     part(box(1.9, 0.5, 1.9), '#c7782e', { y: 0.25 }),
     part(box(1.3, 0.35, 1.3), DARK, { y: 0.67 }),
@@ -40,13 +36,6 @@ export function buildModels() {
     part(box(0.6, 0.25, 0.5), METAL, { x: 1.05, y: 0.45 }),
   ]);
   M.drillBit = merge([part(cyl(0.22, 0.05, 1.6, 6), '#d9d2c0', { y: 1.4 })]);
-  M.kiln = merge([
-    part(box(1.9, 0.4, 1.9), STONE, { y: 0.2 }),
-    part(cyl(0.85, 0.95, 1.2, 8), BRICK, { y: 1.0 }),
-    part(cone(0.85, 0.7, 8), BRICK, { y: 1.95 }),
-    part(cyl(0.18, 0.2, 1.3, 6), DARK, { x: -0.45, y: 2.2, z: -0.35 }),
-    part(box(0.2, 0.45, 0.6), '#ff9a3a', { x: 0.88, y: 0.85 }),
-  ]);
   M.bench = merge([
     part(box(2.8, 0.3, 2.8), '#5f7f8f', { y: 0.15 }),
     part(box(2.4, 0.12, 2.0), WOOD, { y: 1.0 }),
@@ -67,34 +56,13 @@ export function buildModels() {
     part(cyl(0.18, 0.22, 2.0, 6), DARK, { x: 0.3, y: 2.0, z: -1.0 }),
     part(cyl(0.55, 0.55, 0.2, 12), BRASS, { x: -0.75, y: 1.1, z: -0.8, rz: Math.PI / 2 }),
   ]);
-  M.windmill = merge([
-    part(box(1.8, 0.3, 1.8), STONE, { y: 0.15 }),
-    part(cyl(0.35, 0.75, 5.2, 6), '#e8e2d0', { y: 2.9 }),
-    part(box(0.6, 0.5, 0.9), '#b0583a', { y: 5.6 }),
-  ]);
-  M.windRotor = merge([   // pivot at hub, blades in the y-z plane
-    part(box(0.12, 2.6, 0.35), '#efe8d8', { y: 1.3 }), part(box(0.12, 2.6, 0.35), '#efe8d8', { y: -1.3 }),
-    part(box(0.12, 0.35, 2.6), '#efe8d8', { z: 1.3 }), part(box(0.12, 0.35, 2.6), '#efe8d8', { z: -1.3 }),
-    part(cyl(0.2, 0.2, 0.3, 8), DARK, { rz: Math.PI / 2 }),
-  ]);
-  M.flywheel = merge([
-    part(box(1.9, 0.3, 1.9), STONE, { y: 0.15 }),
-    part(box(0.25, 1.4, 0.25), DARK, { y: 0.9, z: -0.7 }), part(box(0.25, 1.4, 0.25), DARK, { y: 0.9, z: 0.7 }),
-  ]);
-  M.flyWheel = merge([part(cyl(0.75, 0.75, 0.3, 14), '#4c6a7a', { rx: Math.PI / 2 }), part(cyl(0.2, 0.2, 1.6, 8), METAL, { rx: Math.PI / 2 })]);
   M.brazier = merge([
     part(cyl(0.38, 0.3, 0.35, 8), STONE, { y: 0.17 }),
     part(cyl(0.42, 0.42, 0.08, 8), DARK, { y: 0.38 }),
   ]);
   M.flame = merge([part(cone(0.22, 0.6, 6), '#ff8a2a', { y: 0.7 }), part(cone(0.12, 0.4, 5), '#ffd35a', { y: 0.68 })]);
-  M.beacon = merge([
-    part(box(2.8, 0.4, 2.8), STONE, { y: 0.2 }),
-    ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => part(cyl(0.08, 0.14, 7.5, 5), METAL, { x: sx * 0.9, z: sz * 0.9, y: 3.9, rx: sz * 0.09, rz: -sx * 0.09 })),
-    part(box(1.4, 0.15, 1.4), BRASS, { y: 3.5 }),
-    part(box(0.9, 0.15, 0.9), BRASS, { y: 6.2 }),
-    part(cyl(0.3, 0.3, 0.5, 8), '#f2c14e', { y: 7.9 }),
-  ]);
   M.lamp = merge([part(box(0.16, 0.16, 0.16), '#ffffff', {})]);
+  Object.assign(M, buildMachineModels(merge));
   return M;
 }
 
@@ -106,7 +74,7 @@ export const KIND_PARTS = {
 };
 
 /** Height of the status lamp above the ground per kind. */
-export const LAMP_Y = { drill: 3.0, kiln: 2.5, bench: 2.2, arm: 1.0, station: 4.6, beacon: 8.5, peat_engine: 3.2, windmill: 6.1, flywheel: 1.8 };
+export const LAMP_Y = { drill: 3.0, bench: 2.2, station: 4.6, peat_engine: 3.2, ...MACHINE_LAMP_Y };
 
 /**
  * Quarter-annulus in a tile (travel exits along +x). The arc centre is the tile corner shared by the

@@ -26,6 +26,8 @@ const MODELS = [
   { name: 'prop_propane', id: 'propane_tank', tris: 900 },
   { name: 'prop_jerrycan', id: 'metal_jerrycan_green', tris: 900 },
   { name: 'prop_tyre', id: 'old_tyre', tris: 900 },
+  { name: 'part_searchlight', id: 'portable_searchlight', tris: 1500 },
+  { name: 'part_cabinet', id: 'utility_box_01', tris: 1200 },
 ];
 
 /** Cable post: pole at the origin, crossarm near its top, three insulators along the crossarm. */
@@ -49,7 +51,9 @@ function assemblePost(doc) {
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 await MeshoptSimplifier.ready;
 mkdirSync(root + 'assets/models', { recursive: true });
+const only = process.argv.slice(2);
 for (const m of MODELS) {
+  if (only.length && !only.includes(m.name)) continue;
   const doc = await io.read(src(m.id));
   if (m.keep) for (const n of doc.getRoot().listNodes()) if (n.getMesh() && !m.keep.test(n.getName())) n.dispose();
   if (m.assemble === 'post') assemblePost(doc);

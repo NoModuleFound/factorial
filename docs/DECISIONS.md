@@ -148,3 +148,13 @@ Camp props (barrel, propane tank, jerrycan, tyre) lie in clumps around spawn and
 cosmetic only and hidden under buildings. Render-side random picks use well-separated hash seeds:
 `hash2` mixes its seed weakly, so neighbouring seed numbers gave correlated choices (all props were
 barrels). `hash2` itself is unchanged because worldgen and saves depend on it.
+
+## D15 Detailed models for kiln, wind pump, flywheel, arm and beacon
+No scans exist for these, so `machineModels.js` builds them in more detail from primitives (lathe, torus,
+struts) using the scanned surface classes (D13): a bottle kiln in brick with iron hoops, a glowing fire
+door and firewood; a farm wind pump (tapered lattice tower, gearbox head, tail vane, 16 pitched blades
+between two rims); a spoked iron flywheel on cast pedestals over a slotted plinth; a yellow two-link arm
+with a claw ending where the held item is drawn; a red/white lattice radio mast with a work platform and
+antenna. The beacon also gets scanned extras (EXTRAS in buildings.js): an electrical cabinet at its foot
+and a searchlight on the platform. Pivots of animated parts are unchanged (windRotor about x at the hub,
+flyWheel about z at 0.95 m, armArm about y at the base).
