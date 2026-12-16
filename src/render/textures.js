@@ -1,6 +1,5 @@
 // Procedural textures drawn on canvases (original art, nothing loaded from disk).
 import * as THREE from 'three';
-import { mulberry32 } from '../core/rng.js';
 
 function canvas(w, h) {
   const c = document.createElement('canvas');
@@ -31,20 +30,4 @@ export function flakeTexture() {
   grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = grd; g.fillRect(0, 0, 32, 32);
   return new THREE.CanvasTexture(c);
-}
-
-/** Bark: vertical furrows on a brown base (u around the trunk, v along it). */
-export function barkTexture(seed, base = '#5b4434') {
-  const [c, g] = canvas(64, 128), rand = mulberry32(seed);
-  g.fillStyle = base; g.fillRect(0, 0, 64, 128);
-  for (let i = 0; i < 40; i++) {
-    const x = rand() * 64, w = 1 + rand() * 3;
-    g.fillStyle = rand() < 0.6 ? 'rgba(20,12,6,0.45)' : 'rgba(255,235,200,0.12)';
-    g.fillRect(x, 0, w, 128);
-    g.fillRect(x - 1, rand() * 128, w + 2, 4 + rand() * 12);
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
 }

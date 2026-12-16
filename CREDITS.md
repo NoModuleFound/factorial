@@ -13,3 +13,6 @@ Third-party assets used by Cold Ridge Works. Each entry: asset, author, source, 
 | Forest Leaves 04 ground texture (`assets/terrain/forest_leaves_04_*`) | Rob Tuytel | https://polyhaven.com/a/forest_leaves_04 | CC0 |
 | Rock Ground texture (`assets/terrain/rock_ground_*`) | Rob Tuytel | https://polyhaven.com/a/rock_ground | CC0 |
 | Snow 02 texture (`assets/terrain/snow_02_*`) | Rob Tuytel | https://polyhaven.com/a/snow_02 | CC0 |
+| Rock Moss Set 01 / 02 (`assets/rocks/`, simplified with gltf-transform, textures 512) | Kless Gyzen | https://polyhaven.com/a/rock_moss_set_01, https://polyhaven.com/a/rock_moss_set_02 | CC0 |
+| Pine Bark texture (`assets/bark/pine_bark_*`) | Dimitrios Savva | https://polyhaven.com/a/pine_bark | CC0 |
+| Bark Brown 02 texture (`assets/bark/bark_brown_02_*`) | Rob Tuytel | https://polyhaven.com/a/bark_brown_02 | CC0 |

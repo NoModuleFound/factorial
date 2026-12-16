@@ -7,7 +7,7 @@ import { hash2 } from '../core/rng.js';
 
 const VARIANTS = 2;        // generated shapes per species; instances also vary by rotation and scale
 
-export function buildFoliageGeometries(theme, low = false) {
+export function buildFoliageGeometries(theme, low = false, assets = { rocks: [] }) {
   const p = theme.palette;
   const broadleaf = [], pine = [];
   for (let v = 0; v < VARIANTS; v++) { broadleaf.push(broadleafTree(101 + v * 17, low)); pine.push(pineTree(211 + v * 23, low)); }
@@ -15,7 +15,7 @@ export function buildFoliageGeometries(theme, low = false) {
   const ore = ico(0.2, 0); ore.scale(1, 0.55, 1);
   const oreColors = {};
   for (const k in theme.deposits) oreColors[k] = new THREE.Color(theme.deposits[k].color).offsetHSL(0, 0.05, 0.08);
-  return { broadleaf, pine, rock, ore, oreColors };
+  return { broadleaf, pine, rock, rocks: assets.rocks, ore, oreColors };
 }
 
 /** Per-tree crown colour: autumn trees range from red through orange to yellow; conifers vary a little. */
@@ -74,7 +74,7 @@ export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt
     const shape = geos[kind === 'broadleaf' ? 'broadleaf' : 'pine'][+vi];
     const leafMat = kind === 'broadleaf' ? mats.leafAutumn : kind === 'pineSnow' ? mats.leafPineSnow : mats.leafPine;
     const leaf = new THREE.InstancedMesh(instancedGeo(shape.leaves, arr.length), leafMat, arr.length);
-    const wood = new THREE.InstancedMesh(instancedGeo(shape.wood, arr.length), mats.trunk, arr.length);
+    const wood = new THREE.InstancedMesh(instancedGeo(shape.wood, arr.length), kind === 'broadleaf' ? mats.trunk : mats.trunkPine, arr.length);
     leaf.castShadow = wood.castShadow = true;
     leaf.receiveShadow = wood.receiveShadow = true;
     arr.forEach((e, i) => {
@@ -92,17 +92,27 @@ export function buildChunkFoliage(world, gen, geos, mats, cx, cy, size, heightAt
     for (const mesh of [leaf, wood]) { mesh.computeBoundingSphere(); group.add(mesh); meshes.push(mesh); }
   }
   if (rocks.length) {
-    const rm = new THREE.InstancedMesh(geos.rock, mats.rock, rocks.length);
-    rocks.forEach((r, i) => {
-      const x = r.tx + 0.5, z = r.ty + 0.5, sc = 0.6 + hash2(r.tx, r.ty, 5) * 1.4;
-      q.setFromAxisAngle(up, hash2(r.tx, r.ty, 6) * 6.28);
-      m.compose(v.set(x, heightAt(x, z), z), q, s.set(sc, sc, sc));
-      rm.setMatrixAt(i, m);
-      addProp(r.tx, r.ty, rm, i, 1);
-    });
-    rm.castShadow = rm.receiveShadow = true;
-    rm.computeBoundingSphere();
-    group.add(rm);
+    // Scanned rock variants (assets.js) when loaded, else the plain fallback rock; one InstancedMesh each.
+    const kinds = geos.rocks.length ? geos.rocks : [{ geometry: geos.rock, material: mats.rock }];
+    const byKind = new Map();
+    for (const r of rocks) {
+      const k = Math.floor(hash2(r.tx, r.ty, 7) * kinds.length);
+      if (!byKind.has(k)) byKind.set(k, []);
+      byKind.get(k).push(r);
+    }
+    for (const [k, list] of byKind) {
+      const rm = new THREE.InstancedMesh(kinds[k].geometry, kinds[k].material, list.length);
+      list.forEach((r, i) => {
+        const x = r.tx + 0.5, z = r.ty + 0.5, sc = 0.7 + hash2(r.tx, r.ty, 5) * 1.5;
+        q.setFromAxisAngle(up, hash2(r.tx, r.ty, 6) * 6.28);
+        m.compose(v.set(x, heightAt(x, z), z), q, s.set(sc, sc * (0.8 + hash2(r.tx, r.ty, 4) * 0.4), sc));
+        rm.setMatrixAt(i, m);
+        addProp(r.tx, r.ty, rm, i, 1);
+      });
+      rm.castShadow = rm.receiveShadow = true;
+      rm.computeBoundingSphere();
+      group.add(rm);
+    }
   }
   if (ores.length) {
     const om = oreStones(ores, geos, mats, heightAt);

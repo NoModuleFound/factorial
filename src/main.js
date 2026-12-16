@@ -10,6 +10,7 @@ import { Audio } from './core/audio.js';
 import { Session } from './core/session.js';
 import { Game } from './sim/game.js';
 import { Renderer } from './render/renderer.js';
+import { loadRenderAssets } from './render/assets.js';
 import { Hud } from './ui/hud.js';
 import { Menu } from './ui/menu.js';
 import { PanelHost } from './ui/panel.js';
@@ -18,7 +19,7 @@ import { TouchControls } from './ui/touch.js';
 import { $ } from './ui/dom.js';
 
 async function boot() {
-  const data = await loadData();
+  const [data, assets] = await Promise.all([loadData(), loadRenderAssets().catch(() => ({ rocks: [] }))]);
   const events = new EventBus();
   const settings = new Settings(CONFIG.settingsKey);
   const canvas = $('c');
@@ -36,7 +37,7 @@ async function boot() {
 
   const begin = (game) => {
     if (session) session.dispose();
-    session = new Session({ game, renderer, input, events, config: CONFIG, settings, audio, hud, panels, saves });
+    session = new Session({ game, renderer, input, events, config: CONFIG, settings, audio, hud, panels, saves, assets });
     mode = 'playing'; menu.hide(); hud.show(true); audio.start();
     window.__crw = { game, session };       // debugging/test hook (read-only use)
   };

@@ -16,7 +16,7 @@ import { OcclusionDither } from './OcclusionDither.js';
 import { PlayerModel } from '../player/model.js';
 
 export class WorldView {
-  constructor({ renderer, game, events, config }) {
+  constructor({ renderer, game, events, config, assets = { rocks: [] } }) {
     this.renderer = renderer; this.game = game; this.config = config;
     const scene = (this.scene = renderer.scene);
     this.root = new THREE.Group();
@@ -29,7 +29,7 @@ export class WorldView {
     this.sky = new Sky(this.root, theme, renderer.low, scene);
     this.env = new Environment(renderer.gl, scene);
     this.root.add(buildWater(this.mats.water));
-    this.chunks = new ChunkView({ scene: this.root, world: game.world, gen: game.gen, theme, mats: this.mats, size: config.chunk, radius: renderer.low ? 2 : 3, low: renderer.low, events });
+    this.chunks = new ChunkView({ scene: this.root, world: game.world, gen: game.gen, theme, mats: this.mats, size: config.chunk, radius: renderer.low ? 2 : 3, low: renderer.low, assets, events });
     this.facilities = new FacilityView({ scene: this.root, mats: this.mats, heightAt: this.heightAt });
     this.buildings = new BuildingView({ scene: this.root, mats: this.mats, events, heightAt: this.heightAt, facilities: this.facilities });
     this.items = new BeltItemView(this.root, game.data.items);
@@ -44,7 +44,7 @@ export class WorldView {
       camera: this.rig.camera, player: { position: this.playerPos }, config: config.dither, renderer: renderer.gl,
       queryFoliage: (x, z, r, out) => this.chunks.treesNear(x, z, r, out),
     });
-    for (const m of [this.mats.leafAutumn, this.mats.leafPine, this.mats.leafPineSnow, this.mats.trunk]) this.dither.register({ material: m, geometry: { attributes: { aFade: true } } }, { type: 'foliage' });
+    for (const m of [this.mats.leafAutumn, this.mats.leafPine, this.mats.leafPineSnow, this.mats.trunk, this.mats.trunkPine]) this.dither.register({ material: m, geometry: { attributes: { aFade: true } } }, { type: 'foliage' });
     this.dither.register({ material: this.mats.vertexFlat }, { type: 'solid', maxFade: 0.7 });
     this.facilities.onAdd.push((rec) => { rec.dither = this.dither.register(rec.group, { type: 'facility', parts: rec.parts, triggerVolume: rec.volume }); });
     this.facilities.onRemove.push((rec) => this.dither.unregister(rec.dither));

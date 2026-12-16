@@ -1,9 +1,17 @@
 // Shared materials. Created once per renderer and disposed together.
 import * as THREE from 'three';
-import { barkTexture } from './textures.js';
 import { createTerrainMaterial } from './terrainMaterial.js';
 
 const loader = new THREE.TextureLoader();
+/** Tiling scanned texture (bark), colour or normal map. */
+function tileMap(path, srgb) {
+  const t = loader.load(path);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 /** Baked foliage card (tools/bake_foliage.mjs, from CC0 Poly Haven scans). */
 function cardMap(name) {
   const t = loader.load('assets/foliage/' + name);
@@ -30,7 +38,9 @@ export class Materials {
     this.leafPineSnow = card(cardMap('fir_frond_snow.png'));
     // The bakes carry their own shading; colour scales fine-tune them under the HDRI light.
     this.leafAutumn.color.setScalar(1.0); this.leafPine.color.setScalar(1.05); this.leafPineSnow.color.setScalar(0.95);
-    this.trunk = std({ map: barkTexture(5), vertexColors: true });
+    const bark = (name) => std({ map: tileMap(`assets/bark/${name}_diff.jpg`, true), normalMap: tileMap(`assets/bark/${name}_nor.jpg`, false), vertexColors: true });
+    this.trunk = bark('bark_brown_02');
+    this.trunkPine = bark('pine_bark');
     this.rock = std({ color: p.rock, flatShading: true });
     this.ore = std({ color: 0xffffff, flatShading: true, roughness: 0.6 });   // tinted per instance
     this.ghostOk = new THREE.MeshBasicMaterial({ color: 0x66ff88, transparent: true, opacity: 0.45, depthWrite: false });
@@ -41,6 +51,7 @@ export class Materials {
   dispose() {
     for (const k in this) if (this[k] && this[k].dispose) {
       if (this[k].map) this[k].map.dispose();
+      if (this[k].normalMap) this[k].normalMap.dispose();
       for (const t of this[k].userData?.textures || []) t.dispose();
       this[k].dispose();
     }

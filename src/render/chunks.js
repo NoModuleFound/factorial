@@ -5,9 +5,9 @@ import { buildChunkFoliage, buildFoliageGeometries, hideTree, hideProps } from '
 import { WORLD_HALF } from '../sim/worldgen.js';
 
 export class ChunkView {
-  constructor({ scene, world, gen, theme, mats, size, radius = 2, low = false, events }) {
+  constructor({ scene, world, gen, theme, mats, size, radius = 2, low = false, assets = { rocks: [] }, events }) {
     Object.assign(this, { scene, world, gen, theme, mats, size, radius });
-    this.geos = buildFoliageGeometries(theme, low);
+    this.geos = buildFoliageGeometries(theme, low, assets);
     this.chunks = new Map();            // "cx,cy" -> { group, foliage }
     this.listeners = { add: [], remove: [] };
     this.heightAt = (x, z) => surfaceHeight(gen, x, z);

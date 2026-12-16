@@ -10,9 +10,9 @@ import { Minimap } from '../ui/minimap.js';
 import { DebugPanel } from '../ui/debugPanel.js';
 
 export class Session {
-  constructor({ game, renderer, input, events, config, settings, audio, hud, panels, saves }) {
+  constructor({ game, renderer, input, events, config, settings, audio, hud, panels, saves, assets }) {
     Object.assign(this, { game, input, events, config, settings, audio, hud, panels, saves });
-    this.view = new WorldView({ renderer, game, events, config });
+    this.view = new WorldView({ renderer, game, events, config, assets });
     this.controller = new PlayerController(game.player, game.world, config.player);
     this.ix = new Interaction({ game, view: this.view, input, events });
     this.hotbar = new Hotbar(this.ix);
