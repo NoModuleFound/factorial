@@ -1,0 +1,49 @@
+/* Cold Ridge Works additions on top of legacy.css (hotbar, panels, minimap, tooltip, debug). */
+#b-power{--c:#d6b13a}#b-warmth{--c:#3f8fd4}#b-research{--c:#c4453a}#b-beacon{--c:#f2c14e}
+#hotbar{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto}
+.slot{position:relative;width:52px;height:52px;background:#000a;border:1px solid #fff3;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;text-align:center;line-height:1.1;overflow:hidden;overflow-wrap:anywhere;padding:0 2px;box-sizing:border-box}
+.slot.sel{border-color:#ffd37a;box-shadow:0 0 0 1px #ffd37a}
+.slot .sw{position:absolute;left:5px;top:5px;width:12px;height:12px;border-radius:3px}
+.slot .n{position:absolute;right:4px;bottom:2px;font-weight:700;font-size:11px;text-shadow:0 1px 2px #000}
+.slot .k{position:absolute;left:4px;bottom:2px;opacity:.5;font-size:9px}
+#minimap{position:absolute;right:12px;top:calc(max(8px,env(safe-area-inset-top)) + 58px);border:1px solid #fff4;border-radius:8px;overflow:hidden;background:#000a}
+#minimap canvas{display:block;width:160px;height:160px;image-rendering:pixelated}
+#panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:80vh;overflow:auto;background:#101820f2;border:1px solid #ffffff2a;border-radius:12px;padding:14px 16px;pointer-events:auto}
+#panel h2{margin:0 0 8px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#ffd37a}
+#panel h3{margin:10px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+#panel .x{position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+.grid-slots{display:grid;grid-template-columns:repeat(auto-fill,52px);gap:5px}
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.btn{background:#243642;color:#fff;border:1px solid #6a8aa0;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer;text-align:left}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.on{background:#d9983a;border-color:#ffd37a;color:#1a1208}
+.meter{height:8px;background:#0008;border-radius:4px;overflow:hidden;margin:4px 0}
+.meter i{display:block;height:100%;background:#d9983a}
+.tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.tech .btn small{display:block;opacity:.7}
+#tooltip{position:absolute;pointer-events:none;background:#000d;border:1px solid #fff3;border-radius:6px;padding:5px 8px;font-size:12px;max-width:260px;z-index:5}
+#debug{position:absolute;left:10px;top:110px;background:#000c;border:1px solid #fff3;border-radius:8px;padding:8px 10px;font-size:12px;pointer-events:auto;width:250px}
+#debug label{display:flex;justify-content:space-between;gap:6px;margin:3px 0}
+#debug input{width:120px}
+#status{white-space:pre}
+#tbtns{grid-template-columns:repeat(3,60px)}
+#panel{z-index:20}
+/* Objective panel: top left under the status line; click toggles the hint. */
+#goal{position:absolute;left:12px;top:calc(max(8px,env(safe-area-inset-top)) + 36px);width:min(270px,40vw);background:#0b1218cc;border:1px solid #ffffff26;border-left:3px solid #ffd37a;border-radius:8px;padding:7px 10px 8px;pointer-events:auto;cursor:pointer;font-size:12px;line-height:1.35}
+#goal .gh{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#ffd37a;display:flex;gap:6px;align-items:baseline}
+#goal .gh span{color:#fff9;letter-spacing:.04em}
+#goal .gh em{margin-left:auto;font-style:normal;color:#fff6;letter-spacing:.04em;text-transform:none}
+#goal .gt{font-size:14px;font-weight:600;margin-top:2px}
+#goal .gb{position:relative;height:14px;margin-top:5px;background:#ffffff1a;border-radius:4px;overflow:hidden}
+#goal .gb i{position:absolute;inset:0 auto 0 0;background:#ffd37a99}
+#goal .gb b{position:relative;display:block;text-align:center;font-size:10px;line-height:14px}
+#goal .gi{margin-top:5px;color:#ffffffc0}
+#goal.flash{animation:goalflash 1.2s ease-out}
+@keyframes goalflash{0%{box-shadow:0 0 0 2px #ffd37a,0 0 18px #ffd37a}100%{box-shadow:0 0 0 0 #ffd37a00}}
+/* Touch: hotbar sits bottom-centre between the stick and the buttons; menu button top-left, clear of the minimap. */
+@media (pointer:coarse){#minimap canvas{width:110px;height:110px}.slot{width:44px;height:44px}
+  #hotbar{bottom:max(8px,env(safe-area-inset-bottom));gap:3px}
+  #touch #tMenu{left:10px;right:auto;top:calc(max(8px,env(safe-area-inset-top)) + 34px)}
+  #panel{max-height:calc(100vh - 16px);width:min(760px,96vw)}
+  #goal{top:calc(max(8px,env(safe-area-inset-top)) + 76px);width:min(230px,34vw);font-size:11px}}
+@media (pointer:coarse) and (max-width:900px){.slot{width:40px;height:40px;font-size:8.5px;padding-top:9px}.slot .sw{width:9px;height:9px;left:3px;top:3px}}

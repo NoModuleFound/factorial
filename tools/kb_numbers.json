@@ -1,0 +1,131 @@
+{
+ "Transport belt": {
+  "recipe": "Time 0.5 + Iron gear wheel 1 + Iron plate 1 → Transport belt 2",
+  "Dimensions": "1×1",
+  "Stack size": "100"
+ },
+ "Inserter": {
+  "recipe": "Time 0.5 + Electronic circuit 1 + Iron gear wheel 1 + Iron plate 1 → Inserter 1",
+  "Energy consumption": "15.1 Uncommon",
+  "Dimensions": "1×1",
+  "Stack size": "50",
+  "Rotation speed": "302°/s Uncommon"
+ },
+ "Burner inserter": {
+  "recipe": "Time 0.5 + Iron gear wheel 1 + Iron plate 1 → Burner inserter 1",
+  "Energy consumption": "144 Uncommon",
+  "Dimensions": "1×1",
+  "Stack size": "50",
+  "Rotation speed": "281°/s Uncommon"
+ },
+ "Stone furnace": {
+  "recipe": "Time 0.5 + Stone 5 → Stone furnace 1",
+  "Energy consumption": "90 kW (burner)",
+  "Crafting speed": "1 Uncommon",
+  "Dimensions": "2×2",
+  "Stack size": "50"
+ },
+ "Electric mining drill": {
+  "recipe": "Time 2 + Electronic circuit 3 + Iron gear wheel 5 + Iron plate 10 → Electric mining drill 1",
+  "Energy consumption": "90 kW (electric)",
+  "Mining speed": "0.5",
+  "Dimensions": "3×3",
+  "Stack size": "50",
+  "Mining area": "5×5 tiles"
+ },
+ "Burner mining drill": {
+  "recipe": "Time 2 + Iron gear wheel 3 + Iron plate 3 + Stone furnace 1 → Burner mining drill 1",
+  "Energy consumption": "150 kW (burner)",
+  "Mining speed": "0.25",
+  "Dimensions": "2×2",
+  "Stack size": "50",
+  "Mining area": "2×2 tiles"
+ },
+ "Assembling machine 1": {
+  "recipe": "Time 0.5 + Electronic circuit 3 + Iron gear wheel 5 + Iron plate 9 → Assembling machine 1 1",
+  "Energy consumption": "75 kW (electric)",
+  "Crafting speed": "0.5 Uncommon",
+  "Dimensions": "3×3",
+  "Stack size": "50"
+ },
+ "Wooden chest": {
+  "recipe": "Time 0.5 + Wood 2 → Wooden chest 1",
+  "Dimensions": "1×1",
+  "Stack size": "50"
+ },
+ "Steam engine": {
+  "recipe": "Time 0.5 + Iron gear wheel 8 + Iron plate 10 + Pipe 5 → Steam engine 1",
+  "Dimensions": "3×5",
+  "Stack size": "10",
+  "Power output": "900 kW Uncommon"
+ },
+ "Boiler": {
+  "recipe": "Time 0.5 + Pipe 4 + Stone furnace 1 → Boiler 1",
+  "Energy consumption": "1.8 MW Uncommon",
+  "Dimensions": "2×3",
+  "Stack size": "50"
+ },
+ "Small electric pole": {
+  "recipe": "Time 0.5 + Copper cable 2 + Wood 1 → Small electric pole 2",
+  "Dimensions": "1×1",
+  "Stack size": "50",
+  "Supply area": "5×5 Uncommon",
+  "Wire reach": "7.5 Uncommon"
+ },
+ "Lab": {
+  "recipe": "Time 2 + Electronic circuit 10 + Iron gear wheel 10 + Transport belt 4 → Lab 1",
+  "Energy consumption": "60 kW (electric)",
+  "Dimensions": "3×3",
+  "Stack size": "10"
+ },
+ "Iron gear wheel": {
+  "recipe": "Time 0.5 + Iron plate 2 → Iron gear wheel 1",
+  "Stack size": "100"
+ },
+ "Copper cable": {
+  "recipe": "Time 0.5 + Copper plate 1 → Copper cable 2",
+  "Stack size": "200"
+ },
+ "Electronic circuit": {
+  "recipe": "Time 0.5 + Copper cable 3 + Iron plate 1 → Electronic circuit 1",
+  "Stack size": "200"
+ },
+ "Iron plate": {
+  "recipe": "Time 3.2 + Iron ore 1 → Iron plate 1",
+  "Stack size": "100"
+ },
+ "Copper plate": {
+  "recipe": "Time 3.2 + Copper ore 1 → Copper plate 1",
+  "Stack size": "100"
+ },
+ "Stone brick": {
+  "recipe": "Time 3.2 + Stone 2 → Stone brick 1",
+  "Stack size": "100"
+ },
+ "Automation science pack": {
+  "recipe": "Time 5 + Copper plate 1 + Iron gear wheel 1 → Automation science pack 1",
+  "Stack size": "200"
+ },
+ "Accumulator": {
+  "recipe": "Time 10 + Battery 5 + Iron plate 2 → Accumulator 1",
+  "Dimensions": "2×2",
+  "Stack size": "50",
+  "Power output": "300 kW Uncommon"
+ },
+ "Solar panel": {
+  "recipe": "Time 10 + Copper plate 5 + Electronic circuit 15 + Steel plate 5 → Solar panel 1",
+  "Dimensions": "3×3",
+  "Stack size": "50",
+  "Power output": "60 kW (full daylight) / 42 kW (average) /"
+ },
+ "Pipe": {
+  "recipe": "Time 0.5 + Iron plate 1 → Pipe 1",
+  "Dimensions": "1×1",
+  "Stack size": "100"
+ },
+ "Offshore pump": {
+  "recipe": "Time 0.5 + Iron gear wheel 2 + Pipe 3 → Offshore pump 1",
+  "Dimensions": "2×1",
+  "Stack size": "20"
+ }
+}

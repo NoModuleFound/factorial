@@ -1,6 +1,19 @@
+# Allow-list: only project paths are tracked.
 /*
 !/.gitignore
 !/ref/
 !/factorio_kb_slim/
 !/factorial.html
+!/index.html
+!/css/
+!/src/
+!/vendor/
+!/tools/
+!/tests/
+!/docs/
+!/CLAUDE.md
+!/package.json
+!/CREDITS.md
+!/assets/
 **/.DS_Store
+node_modules/

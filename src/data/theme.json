@@ -1,0 +1,60 @@
+{
+  "title": "Cold Ridge",
+  "subtitle": "Build a works on the ridge. Call for rescue before deep winter.",
+  "palette": {
+    "grassAutumn": "#8f8a45",
+    "grassAutumn2": "#5f6e34",
+    "snow": "#e9eef2",
+    "rock": "#7d776d",
+    "leafA": "#d9682a",
+    "leafB": "#e8a23a",
+    "leafC": "#b8452a",
+    "pine": "#3f5e3a",
+    "trunk": "#4a3020",
+    "water": "#3b6b84",
+    "fog": "#cdbf9f",
+    "fogSnow": "#cdd8e0",
+    "sky": "#d9cba8"
+  },
+  "deposits": {
+    "bog_ore": {
+      "color": "#6b3a22"
+    },
+    "tinstone": {
+      "color": "#a9c2c8"
+    },
+    "fieldstone": {
+      "color": "#9a9488"
+    },
+    "peat": {
+      "color": "#2d2119"
+    }
+  },
+  "climate": {
+    "noonByDay": [
+      [
+        0,
+        8
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        20,
+        -8
+      ],
+      [
+        30,
+        -14
+      ],
+      [
+        99,
+        -14
+      ]
+    ],
+    "nightDrop": 6,
+    "snowBiomeDrop": 6,
+    "daySeconds": 600
+  }
+}
